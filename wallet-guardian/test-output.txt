@@ -1,0 +1,25 @@
+No files changed, compilation skipped
+
+Ran 15 tests for test/Guardian.t.sol:GuardianTest
+[PASS] testDuplicateAndSameTransactionDifferentLog() (gas: 424801)
+[PASS] testEmptyVaultRecordsAlertThenOwnerRetries() (gas: 357049)
+[PASS] testEndToEndPayloadAndProtection() (gas: 528334)
+[PASS] testFalseReturningTransferRollsBackWithoutErasingAlert() (gas: 243598)
+[PASS] testGasLimitOwnerAndBounds() (gas: 375952)
+[PASS] testOwnerCanPauseProtectionBeforeCallback() (gas: 226861)
+[PASS] testOwnerCanRecoverOnlyToFixedSafe() (gas: 194864)
+[PASS] testProtectionBelowCapStillStopsAfterOneSuccess() (gas: 341463)
+[PASS] testQuotaUnsubscribesAndPauseIsOwnerOnly() (gas: 278488)
+[PASS] testRecoveryFailureRollsBackPauseAndTransfer() (gas: 195494)
+[PASS] testRejectsForgedReactAndCallbacks() (gas: 110779)
+[PASS] testSuccessfulProtectionCannotDrainNewFunds() (gas: 395712)
+[PASS] testTrustedAndSelfDoNotRequestCallbacksButConsumeQuota() (gas: 134354)
+[PASS] testUnrelatedAndMalformedLogsIgnored() (gas: 132381)
+[PASS] testZeroAmountDoesNotConsumeQuotaOrBlockLaterTransfer() (gas: 395872)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 1.28ms (5.70ms CPU time)
+
+╭--------------+--------+--------+---------╮
+| Test Suite   | Passed | Failed | Skipped |
++==========================================+
+| GuardianTest | 15     | 0      | 0       |
+╰--------------+--------+--------+---------╯

@@ -122,6 +122,7 @@ contract GuardianTest {
         callback(7);
         require(vault.alertCount() == 1 && token.balanceOf(SAFE) == 10 ether);
         require(!vault.armed() && vault.protectedAmount() == 10 ether);
+        require(token.balanceOf(address(vault)) == 10 ether);
     }
 
     function testTrustedAndSelfDoNotRequestCallbacksButConsumeQuota() public {
@@ -172,11 +173,19 @@ contract GuardianTest {
         l.contractAddress = address(9);
         vm.prank(SYSTEM);
         reactive_.react(l);
+        l = record(address(0xDEAD), 2);
+        l.chainId = 1;
+        vm.prank(SYSTEM);
+        reactive_.react(l);
+        l = record(address(0xDEAD), 3);
+        l.topic1 = uint256(uint160(TRUSTED));
+        vm.prank(SYSTEM);
+        reactive_.react(l);
         l = record(address(0xDEAD), 1);
         l.data = hex"01";
         vm.prank(SYSTEM);
         reactive_.react(l);
-        require(reactive_.remaining() == 3);
+        require(reactive_.remaining() == 3 && SystemMock(SYSTEM).requests() == 0);
     }
 
     function testRejectsForgedReactAndCallbacks() public {
@@ -248,7 +257,33 @@ contract GuardianTest {
         token.mint(address(vault), 10 ether);
         callback(7);
         token.mint(address(vault), 10 ether);
+        callback(7);
+        require(vault.alertCount() == 1 && vault.protectedAmount() == 10 ether);
         callback(8);
         require(token.balanceOf(SAFE) == 10 ether && token.balanceOf(address(vault)) == 10 ether);
+        require(vault.alertCount() == 2 && vault.protectedAmount() == 10 ether && !vault.armed());
+    }
+
+    function testProtectionBelowCapStillStopsAfterOneSuccess() public {
+        token.mint(address(vault), 4 ether);
+        callback(7);
+        require(vault.protectedAmount() == 4 ether && !vault.armed());
+        token.mint(address(vault), 10 ether);
+        callback(8);
+        require(vault.protectedAmount() == 4 ether && token.balanceOf(SAFE) == 4 ether);
+        require(token.balanceOf(address(vault)) == 10 ether);
+    }
+
+    function testOwnerCanPauseProtectionBeforeCallback() public {
+        token.mint(address(vault), 10 ether);
+        vm.prank(address(99));
+        vm.expectRevert();
+        vault.pauseProtection();
+        require(vault.armed());
+
+        vault.pauseProtection();
+        callback(7);
+        require(!vault.armed() && vault.alertCount() == 1 && vault.protectedAmount() == 0);
+        require(token.balanceOf(address(vault)) == 10 ether && token.balanceOf(SAFE) == 0);
     }
 }

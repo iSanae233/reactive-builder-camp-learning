@@ -34,7 +34,7 @@
 - 可信对照：[源链自转账](https://sepolia.etherscan.io/tx/0xe3da301463a623f4f908b82e05d7255462fda2cc19d992d61441b708ef9a9c06) → [Lasna 处理](https://lasna.reactscan.net/tx/0x41b5ea8fc0b3d8bbd8ed77fbe9c199b45a96af1d9052c7b298a072700da86f33)，suspicious=false，目标告警计数为 0。
 - 陌生转账：[Sepolia 源事件](https://sepolia.etherscan.io/tx/0x4af5098d0a1e6b1b2c0797742ed91eb9c7c090d12a9d5320a7465bf60c651285) → [Lasna 处理与回调请求](https://lasna.reactscan.net/tx/0xbe4e0d55242c10dc1feafc75d118390d56eff9293590f572f38897657b6fc8f6) → [Sepolia 代理交易](https://sepolia.etherscan.io/tx/0x772aa664a82188be99ab414e120d2112b5f2dadf45dc1a47e89fc7ca3a0215e4)。代理交易 status=1，但产生 CallbackFailure；重放确认金库子调用 OutOfGas，保护尚未成功。
 - 修复版回调 gas 默认 2,000,000，owner 可在 1,000,000–3,000,000 间调整；新增 owner 固定安全地址回收功能。旧金库没有该回收入口，其 10 CAMP 仍在旧金库，旧 Reactive 订阅已暂停。
-- 初版部署与诊断记录见 deployment-v1.json；当前本地测试通过 13 项，结果见 test-results.json。系统 getCallbacks 返回空数组不能排除目标链已执行失败，须同时检查代理日志和收据。
+- 初版部署与诊断记录见 deployment-v1.json；最新本地测试结果见 [test-results.json](test-results.json)。系统 getCallbacks 返回空数组不能排除目标链已执行失败，须同时检查代理日志和收据。
 - 已对 Sepolia 历史区块 12256831 执行真实代理 fork 测试：2,000,000 gas 下观察到 10 CAMP 转移。直接调用的低 gas 失败未在本地 fork 复现，不能声称低 gas fork 回归验证通过；实际失败依据为代理失败日志、重放轨迹与节点 500,000 gas 调用报错。
 
 ```mermaid
@@ -63,6 +63,16 @@ sequenceDiagram
 - 部署 Reactive 时暂不订阅，配置金库地址时一次性激活，额度最多 10 条观察。本次验证设置为 1。每条合法、未处理的正金额匹配事件（包括可信转账）消耗一次额度；零金额事件在扣减前忽略，不请求回调；耗尽退订，owner 可提前暂停。无关、重复投递或格式错误的调用不算额度；执行费用仍须单独监控。
 - 金库最多成功保护一次，转移金额不超过 transferCap；成功后停用保护，后续告警不能继续转移新存入的资产。owner 可提前关闭保护。
 
+## 三项基本保护
+
+| 保护 | 实现 | Foundry 验证 |
+| --- | --- | --- |
+| 防误触发 | Reactive 只处理指定链、代币、监控钱包的合法正金额 Transfer；可信地址和自身地址不触发回调。`onlySystem` 限制事件入口，金库验证回调代理与 Reactive 身份，owner 可以提前暂停保护。 | `testTrustedAndSelfDoNotRequestCallbacksButConsumeQuota`、`testZeroAmountDoesNotConsumeQuotaOrBlockLaterTransfer`、`testUnrelatedAndMalformedLogsIgnored`、`testRejectsForgedReactAndCallbacks`、`testOwnerCanPauseProtectionBeforeCallback` |
+| 防重复 | 两端分别以 `keccak256(abi.encode(chainId, txHash, logIndex))` 标识事件，Reactive 不重复扣额度或要求回调，金库不重复记录同一告警；同一交易内不同日志仍能独立处理。 | `testDuplicateAndSameTransactionDifferentLog`、`testSuccessfulProtectionCannotDrainNewFunds`、`testEmptyVaultRecordsAlertThenOwnerRetries` |
+| 金额上限 | 自动保护单次转移 `min(金库 CAMP 余额, transferCap)`，本次 cap 为 10 CAMP；成功后 `armed=false`，因此整个金库生命周期内的自动保护累计金额也最多 10 CAMP。 | `testEndToEndPayloadAndProtection`、`testProtectionBelowCapStillStopsAfterOneSuccess`、`testSuccessfulProtectionCannotDrainNewFunds` |
+
+另有独立的观察次数上限：最多配置 10 次有效正金额观察，V3 测试网配置为 1；用尽后退订。该上限不等同于执行费用上限。`recoverToSafe()` 是 owner 手动回收入口，每次同样最多转移 `transferCap`，但不计入自动保护的累计额度；它只能使用固定安全地址。上述累计限制专指自动化保护。
+
 ## 本地验证
 
 使用 Foundry v1.9.0、Solidity 0.8.29。依赖为 reactive-lib-omni 的固定提交 `3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8`；本地 lib 不提交。
@@ -73,7 +83,7 @@ forge test -vv
 FOUNDRY_PROFILE=fork forge test --fork-url https://ethereum-sepolia-rpc.publicnode.com --fork-block-number 12256831 -vv
 ```
 
-测试覆盖：回调 payload、受限资产转移、可信和自身地址过滤、零金额事件不消耗额度且不妨碍后续正金额事件、事件去重（同交易不同日志分别处理）、额度耗尽退订、无关与错误事件过滤、系统及双重回调权限、空金库告警与 owner 重试、返回 false 的转账原子回滚、成功保护后不再转移。
+最新本地验证：15 项测试全部通过（0 失败、0 跳过）。[测试代码](test/Guardian.t.sol) · [forge test --summary 输出](test-output.txt) · [JSON 结果](test-results.json)。测试使用本地 mock 系统、回调代理身份及测试代币；真实测试网链路见上方 V3 部署记录。本轮增强的是测试覆盖和说明，未修改已部署的 Solidity 合约。
 
 ## 钱包部署顺序
 
@@ -89,7 +99,11 @@ FOUNDRY_PROFILE=fork forge test --fork-url https://ethereum-sepolia-rpc.publicno
 
 普通钱包不能直接调用 protect；回调同时验证代理和 Reactive 身份。空余额、余额读取失败或 transfer 失败在目标链记录失败结果，正常的转移失败不会抹去 Alert。通过独立调用帧回滚“已转账但返回 false”的测试代币行为。只支持本次配置的标准测试代币，不保证任意代币兼容。
 
-owner 可对已记录的失败事件调用 retry(eventId)，只能转往原安全地址且成功一次。网络投递失败、欠款或整笔回调 OOG 时，链上告警本身也可能没有落地，应按三段交易排查，不能视为已完成保护；不假定网络自动重试。两侧都要准备费用并关注 debt。
+owner 可对已记录的失败事件调用 retry(eventId)，只能转往原安全地址且成功一次。网络投递失败、欠款或整笔回调 OOG 时，链上告警本身也可能没有落地，应按三段交易排查，不能视为已完成保护；不假定网络自动重试。
+
+**费用耗尽与恢复**：分别检查 Lasna Reactive 合约及 Sepolia 回调金库的 balance、reserves、debt。费用未能结清并产生欠款后，Reactive 系统或目标链回调代理会暂停对应执行。根据 [Omni Economy 文档](https://dev.reactive.network/economy)，在 Lasna 向系统合约的 `depositTo(reactiveAddress)` 存入 lREACT，在 Sepolia 向回调代理的 `depositTo(vaultAddress)` 存入 ETH；充值先清偿欠款，余额转为费用 reserves。单纯向欠款合约转账不保证恢复。清除欠款只能解除费用导致的停用，不会重新激活已经退订的观察或已经解除武装的金库；当前 Demo 采用一次性订阅和一次性保护，下一轮需按部署流程重新配置新实例。此次没有在新测试网重复验证欠款恢复。
+
+**目标链失败**：若金库已记录 Alert 但转账失败，先检查 `ProtectionResult` 和金库余额，修正原因后由 owner 调用 `retry(eventId)`；若回调代理投递失败且没有 Alert，应先检查回调代理日志、费用和 gas，不对不存在的事件调用 retry。确认保护未执行后，可由 owner 通过 `recoverToSafe()` 手动回收预存测试资产，且不会改变安全地址。人工回收应单独记录，不能作为自动化链路成功的证明。对照 [Omni Callback Contracts](https://dev.reactive.network/callback-contracts) 和 [Economy](https://dev.reactive.network/economy)。
 
 本 Demo 是事后响应，不能追回触发交易中已转走的资产，也不保证抢在攻击者后续交易前。Alert 是链上告警，不等于站外推送。零金额事件虽不再消耗观察额度，仍会匹配订阅并触发有费用的 `react()`；大量此类事件仍可能耗尽执行资金或造成欠款。额度不是严格的总费用上限。
 
