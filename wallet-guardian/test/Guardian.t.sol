@@ -130,6 +130,20 @@ contract GuardianTest {
         require(SystemMock(SYSTEM).requests() == 0 && reactive_.remaining() == 1);
     }
 
+    function testZeroAmountDoesNotConsumeQuotaOrBlockLaterTransfer() public {
+        for (uint256 i = 1; i <= 3; i++) {
+            IReactive.LogRecord memory l = record(address(0xDEAD), i);
+            l.data = abi.encode(uint256(0));
+            vm.prank(SYSTEM);
+            reactive_.react(l);
+        }
+        require(reactive_.remaining() == 3);
+        require(SystemMock(SYSTEM).unsubscriptions() == 0 && SystemMock(SYSTEM).requests() == 0);
+
+        reactTo(address(0xDEAD), 4);
+        require(reactive_.remaining() == 2 && SystemMock(SYSTEM).requests() == 1);
+    }
+
     function testDuplicateAndSameTransactionDifferentLog() public {
         reactTo(address(0xDEAD), 1);
         reactTo(address(0xDEAD), 1);

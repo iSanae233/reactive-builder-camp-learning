@@ -1,0 +1,50 @@
+{
+  "network": "Sepolia source and destination; Reactive Lasna execution",
+  "date": "2026-12-02",
+  "contracts": {
+    "sepoliaCampToken": "0x4d770c64d73fc6c9d2b3615b7bdc6e3d03e28759",
+    "lasnaReactive": "0x4d770c64d73fc6c9d2b3615b7bdc6e3d03e28759",
+    "sepoliaVault": "0xDcdE7028C098e85Ad825AF11Cb9080f34097655D",
+    "sepoliaCallbackProxy": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
+    "watchedWallet": "0x6b0c7846751c79f4a921e7b619eeb4f058714c1f",
+    "safeWallet": "0xd80f0034f24e714fe24498def21e93af5127d4b0"
+  },
+  "transactions": {
+    "reactiveDeployment": "0x08f2d7d7db316c24b2f45bd7c1383df04a086b02f6bcb85ac79ba4294a909e27",
+    "vaultDeployment": "0x18300b75e6eb3f978e794ddf2494e30aca9150f9498ca82e82ca64094637c7e0",
+    "vaultFundingCamp": "0xb856e63fe3a1fa0ca8d883898492ae74d6ed804ab1996d63c68fec2fd016c4d0",
+    "subscriptionStart": "0x73bad7035e1d41d8bbd8c2ccc91358541c0531b3ed486a3105cbcb6581a408e7",
+    "zeroAmountSource": "0x304cf9e195551224cd752829fd42ae1bc83af93162cbb3f052e005d9d4f39760",
+    "positiveSource": "0xb5768ec213ddfb9cbd1cd57400f8f914de13147b9ac7a3b0358d696ee7e3e5fd",
+    "positiveReact": "0xc340bb13666886f5d687e1e45ec6f2e85e14304893a7cd3e3da8485c3bc3612c",
+    "positiveCallback": "0x6e79d5abe9602e10ee50d4350ad118eda99875517dc9e6cd3467b97bdffadd6f"
+  },
+  "configuration": {
+    "lasnaChainId": 5318007,
+    "sepoliaChainId": 11155111,
+    "initialReactiveDepositWei": "150000000000000000",
+    "initialVaultEthWei": "5000000000000000",
+    "vaultCampTokens": "10000000000000000000",
+    "initialObservationLimit": 1,
+    "transferCapCampTokens": "10000000000000000000"
+  },
+  "observations": {
+    "zeroAmountSourceReceiptStatus": 1,
+    "remainingAfterZero": 1,
+    "reactiveBalanceAfterZeroWei": "138700100000000000",
+    "zeroEventFeeFromBalanceWei": "11299900000000000",
+    "positiveSourceLogIndex": 395,
+    "positiveSourceReceiptStatus": 1,
+    "positiveReactiveReceiptStatus": 1,
+    "positiveCallbackReceiptStatus": 1,
+    "remainingAfterPositive": 0,
+    "reactiveBalanceAfterPositiveWei": "122068700000000000",
+    "reactiveDebtAfterPositiveWei": "0",
+    "vaultAlertCount": 1,
+    "vaultProtectedCampTokens": "10000000000000000000",
+    "vaultArmed": false,
+    "vaultCampBalanceTokens": "0",
+    "safeCampBalanceTokens": "20000000000000000000"
+  },
+  "note": "The Lasna Reactive and Sepolia CAMP token have the same numeric address on different chains. One zero-amount event preserved observation quota but incurred a reactive execution fee; one positive event caused automatic unsubscribe and a successful 10 CAMP callback transfer."
+}

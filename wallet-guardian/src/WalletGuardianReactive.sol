@@ -5,7 +5,7 @@ import {AbstractReactive} from "@reactive/src/base/AbstractReactive.sol";
 import {IReactive} from "@reactive/src/interfaces/IReactive.sol";
 import {ISystemContract} from "@reactive/src/interfaces/ISystemContract.sol";
 
-/// @notice One-wallet, one-token Sepolia guardian. All valid observations consume quota.
+/// @notice One-wallet, one-token Sepolia guardian. Positive-value observations consume quota.
 contract WalletGuardianReactive is AbstractReactive {
     uint256 public constant SOURCE_CHAIN = 11155111;
     uint256 public constant TRANSFER_TOPIC = uint256(keccak256("Transfer(address,address,uint256)"));
@@ -68,14 +68,15 @@ contract WalletGuardianReactive is AbstractReactive {
                 || log_.topic0 != TRANSFER_TOPIC || log_.topic1 != uint256(uint160(watched))
                 || log_.topic2 > type(uint160).max || log_.opCode != 3 || log_.data.length != 32
         ) return;
+        uint256 amount = abi.decode(log_.data, (uint256));
+        if (amount == 0) return;
         bytes32 id = keccak256(abi.encode(log_.chainId, log_.txHash, log_.logIndex));
         if (observed[id]) return;
         observed[id] = true;
         remaining--;
         if (remaining == 0) _unsubscribe();
         address to = address(uint160(log_.topic2));
-        uint256 amount = abi.decode(log_.data, (uint256));
-        bool suspicious = amount > 0 && to != trusted && to != watched;
+        bool suspicious = to != trusted && to != watched;
         emit Observation(id, to, amount, suspicious);
         if (!suspicious) return;
         emit ProtectionRequested(id, log_.txHash, log_.logIndex);

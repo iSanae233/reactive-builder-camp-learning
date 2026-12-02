@@ -2,12 +2,23 @@
 
 本项目属于 Track 2 个人自动化。监控一个钱包的一种 Sepolia ERC-20；陌生收款地址触发 Lasna 判断，再回调 Sepolia 记录告警并将金库测试代币转到固定安全地址。
 
-## 已跑通的项目链路（2026-12-02）
+## 当前测试网部署：零金额过滤版（2026-12-02）
 
-修复版已在真实测试网跑通：CAMP 转往陌生地址 → Lasna 判断并请求回调 → Sepolia 金库告警且自动转移 10 CAMP。
+本地修复已重新部署，并在真实测试网依次验证了零金额事件和正金额事件：
 
-- [修复版 Reactive 合约](https://lasna.reactscan.net/address/0xfe9d8bc7f5e67bddd50ef03eb52449178d27f808)
-- [修复版守护金库](https://sepolia.etherscan.io/address/0x0d3187b79f3509e242f552541b58913cc99aff74)
+- [Lasna Reactive 合约](https://lasna.reactscan.net/address/0x4d770c64d73fc6c9d2b3615b7bdc6e3d03e28759)；部署时存入 0.15 lREACT，初始观察额度设为 1。
+- [Sepolia 守护金库](https://sepolia.etherscan.io/address/0xDcdE7028C098e85Ad825AF11Cb9080f34097655D)；存入 10 CAMP 和 0.005 Sepolia ETH。
+- [零金额源事件](https://sepolia.etherscan.io/tx/0x304cf9e195551224cd752829fd42ae1bc83af93162cbb3f052e005d9d4f39760)：从监控钱包向陌生地址转出 0 CAMP。Lasna 合约的 `remaining` 保持 1，但执行余额从 0.15 降到 0.1387001 lREACT；这证明额度没有被消耗，也证明该事件仍有费用。
+- [1 CAMP 源事件](https://sepolia.etherscan.io/tx/0xb5768ec213ddfb9cbd1cd57400f8f914de13147b9ac7a3b0358d696ee7e3e5fd) → [Lasna react()](https://lasna.reactscan.net/tx/0xc340bb13666886f5d687e1e45ec6f2e85e14304893a7cd3e3da8485c3bc3612c) → [Sepolia 回调](https://sepolia.etherscan.io/tx/0x6e79d5abe9602e10ee50d4350ad118eda99875517dc9e6cd3467b97bdffadd6f)。三笔交易的收据 `status=1`；源事件的交易哈希与日志索引 395 在 Lasna `ProtectionRequested` 和目标链 `Alert` 中一致。
+
+链上状态：Reactive `remaining=0`，正金额事件触发后自动退订；金库 `alertCount=1`、`protectedAmount=10 CAMP`、`armed=false`、CAMP 余额为 0。安全地址 CAMP 余额为 20，其中 10 CAMP 来自本次金库转移，另 10 CAMP 来自上一次测试。Reactive 执行余额为 0.1220687 lREACT，系统记录的 `debts(reactive)=0`。详细记录见 [deployment-v3.json](deployment-v3.json)。**Reactive 合约地址恰好与 Sepolia CAMP 代币地址数值相同，但它们位于不同的链。**
+
+## 上一次已跑通的项目链路（2026-12-02）
+
+回调 gas 调整版已在真实测试网跑通：CAMP 转往陌生地址 → Lasna 判断并请求回调 → Sepolia 金库告警且自动转移 10 CAMP。此版本尚未包含零金额过滤；这些交易只证明原有链路。旧 Reactive 订阅已暂停。
+
+- [已部署的 Reactive 合约](https://lasna.reactscan.net/address/0xfe9d8bc7f5e67bddd50ef03eb52449178d27f808)
+- [已部署的守护金库](https://sepolia.etherscan.io/address/0x0d3187b79f3509e242f552541b58913cc99aff74)
 - [源链转账](https://sepolia.etherscan.io/tx/0xab19f1d59b4033ffeb4574df8277c4feaad4895408fee0d5a41169a0260bbcfd)
 - [Lasna react()](https://lasna.reactscan.net/tx/0xce88d7da5cab65ce00d951d00b1aa1f49438804309d5d52e5ce8a2e4a70860dd)
 - [Sepolia 目标链回调](https://sepolia.etherscan.io/tx/0xd3dda558ae407c8db93b372329e270cdd8fd249394e3717dba471e1ccf0e6e23)
@@ -23,7 +34,7 @@
 - 可信对照：[源链自转账](https://sepolia.etherscan.io/tx/0xe3da301463a623f4f908b82e05d7255462fda2cc19d992d61441b708ef9a9c06) → [Lasna 处理](https://lasna.reactscan.net/tx/0x41b5ea8fc0b3d8bbd8ed77fbe9c199b45a96af1d9052c7b298a072700da86f33)，suspicious=false，目标告警计数为 0。
 - 陌生转账：[Sepolia 源事件](https://sepolia.etherscan.io/tx/0x4af5098d0a1e6b1b2c0797742ed91eb9c7c090d12a9d5320a7465bf60c651285) → [Lasna 处理与回调请求](https://lasna.reactscan.net/tx/0xbe4e0d55242c10dc1feafc75d118390d56eff9293590f572f38897657b6fc8f6) → [Sepolia 代理交易](https://sepolia.etherscan.io/tx/0x772aa664a82188be99ab414e120d2112b5f2dadf45dc1a47e89fc7ca3a0215e4)。代理交易 status=1，但产生 CallbackFailure；重放确认金库子调用 OutOfGas，保护尚未成功。
 - 修复版回调 gas 默认 2,000,000，owner 可在 1,000,000–3,000,000 间调整；新增 owner 固定安全地址回收功能。旧金库没有该回收入口，其 10 CAMP 仍在旧金库，旧 Reactive 订阅已暂停。
-- 初版部署与诊断记录见 deployment-v1.json；修复版本地测试通过 12 项，结果见 test-results.json。系统 getCallbacks 返回空数组不能排除目标链已执行失败，须同时检查代理日志和收据。
+- 初版部署与诊断记录见 deployment-v1.json；当前本地测试通过 13 项，结果见 test-results.json。系统 getCallbacks 返回空数组不能排除目标链已执行失败，须同时检查代理日志和收据。
 - 已对 Sepolia 历史区块 12256831 执行真实代理 fork 测试：2,000,000 gas 下观察到 10 CAMP 转移。直接调用的低 gas 失败未在本地 fork 复现，不能声称低 gas fork 回归验证通过；实际失败依据为代理失败日志、重放轨迹与节点 500,000 gas 调用报错。
 
 ```mermaid
@@ -49,7 +60,7 @@ sequenceDiagram
 - 监控钱包 `0x6b0c7846751c79f4a921e7b619eeb4f058714c1f`；可信地址可设为该钱包自身，用自转账验证过滤。
 - 用户指定安全地址为 `0xd80f0034f24e714fe24498def21e93af5127d4b0`。金库只转移配置的测试代币，不能由回调更改安全地址。本轮计划预存和最多保护 10 CAMP，陌生转账触发金额为 1 CAMP。
 - 金库同时承担回调合约角色，预存 CAMP 即表示该金库范围内的测试保护授权，不需要对个人钱包做无限授权。ETH 余额只支付回调费用。
-- 部署 Reactive 时暂不订阅，配置金库地址时一次性激活，额度最多 10 条观察。每条合法、未处理的匹配事件（包括可信转账和零金额转账）消耗一次额度；耗尽退订，owner 可提前暂停。无关、重复投递或格式错误的调用不算额度；执行费用仍须单独监控。
+- 部署 Reactive 时暂不订阅，配置金库地址时一次性激活，额度最多 10 条观察。本次验证设置为 1。每条合法、未处理的正金额匹配事件（包括可信转账）消耗一次额度；零金额事件在扣减前忽略，不请求回调；耗尽退订，owner 可提前暂停。无关、重复投递或格式错误的调用不算额度；执行费用仍须单独监控。
 - 金库最多成功保护一次，转移金额不超过 transferCap；成功后停用保护，后续告警不能继续转移新存入的资产。owner 可提前关闭保护。
 
 ## 本地验证
@@ -62,7 +73,7 @@ forge test -vv
 FOUNDRY_PROFILE=fork forge test --fork-url https://ethereum-sepolia-rpc.publicnode.com --fork-block-number 12256831 -vv
 ```
 
-测试覆盖：回调 payload、受限资产转移、可信和自身地址过滤、事件去重（同交易不同日志分别处理）、额度耗尽退订、无关与错误事件过滤、系统及双重回调权限、空金库告警与 owner 重试、返回 false 的转账原子回滚、成功保护后不再转移。
+测试覆盖：回调 payload、受限资产转移、可信和自身地址过滤、零金额事件不消耗额度且不妨碍后续正金额事件、事件去重（同交易不同日志分别处理）、额度耗尽退订、无关与错误事件过滤、系统及双重回调权限、空金库告警与 owner 重试、返回 false 的转账原子回滚、成功保护后不再转移。
 
 ## 钱包部署顺序
 
@@ -71,8 +82,8 @@ FOUNDRY_PROFILE=fork forge test --fork-url https://ethereum-sepolia-rpc.publicno
 1. Lasna 部署 WalletGuardianReactive(token, watched, trusted)，充值执行资金。
 2. Sepolia 部署 GuardianVault(proxy, reactive, token, safe, transferCap)，充值回调资金。Sepolia proxy 沿用已验证的 `0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4`，部署前再次核对。
 3. Sepolia 转入少量 CAMP 至金库。
-4. Lasna 所有者调用 configureAndStart(vault, 3)。
-5. Sepolia 监控钱包自转账，验证无保护；随后向测试陌生地址转出 1 CAMP，验证三段交易及金库资产变化。
+4. Lasna 所有者调用 configureAndStart(vault, 1)。
+5. Sepolia 监控钱包先向陌生地址转出 0 CAMP，验证观察额度不变；随后向测试陌生地址转出 1 CAMP，验证三段交易及金库资产变化。
 
 ## 失败处理与边界
 
@@ -80,7 +91,13 @@ FOUNDRY_PROFILE=fork forge test --fork-url https://ethereum-sepolia-rpc.publicno
 
 owner 可对已记录的失败事件调用 retry(eventId)，只能转往原安全地址且成功一次。网络投递失败、欠款或整笔回调 OOG 时，链上告警本身也可能没有落地，应按三段交易排查，不能视为已完成保护；不假定网络自动重试。两侧都要准备费用并关注 debt。
 
-本 Demo 是事后响应，不能追回触发交易中已转走的资产，也不保证抢在攻击者后续交易前。Alert 是链上告警，不等于站外推送。额度不是严格的总费用上限。
+本 Demo 是事后响应，不能追回触发交易中已转走的资产，也不保证抢在攻击者后续交易前。Alert 是链上告警，不等于站外推送。零金额事件虽不再消耗观察额度，仍会匹配订阅并触发有费用的 `react()`；大量此类事件仍可能耗尽执行资金或造成欠款。额度不是严格的总费用上限。
+
+## 大量事件时的处理边界
+
+标准 ERC-20 `Transfer(address indexed from, address indexed to, uint256 value)` 的金额在非索引 `data` 中。本合约的订阅已经按源链、代币、事件签名和监控钱包 `from` 收窄，但 Reactive 的订阅条件只能按这些字段匹配，不能在触发 `react()` 前比较 `value > 0`。因此 `react()` 内尽早返回能保住观察额度和避免回调，不能免掉本次执行费。实测一个零金额事件消耗 0.0112999 lREACT；费用取决于当时 gas 价格、系统系数、执行 gas 和固定附加 gas，不能把该实测值当作永久单价。
+
+当前部署用 `limit=1` 在首个正金额事件后立即退订，缩短了订阅持续时间；它无法防止正金额事件出现前的大量零金额通知。若要长期运行，应先确定可承受的费用预算，监测执行余额、reserves 和 debt，并在异常事件速率下主动暂停；这需要链外监控或其他运维机制。也可以在 `react()` 中另设一个零金额通知上限，到达后退订，但会牺牲后续真正转账的覆盖率，且上限内每次通知仍需付费。若改用只在正金额转账后发出专用事件的源合约，可在订阅前过滤金额，但只能覆盖通过该源合约的行为，不能再声称监控任意直接 ERC-20 转账。本次没有把这些未验证方案写成已部署功能。
 
 ## 官方资料
 
