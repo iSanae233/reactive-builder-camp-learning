@@ -1,0 +1,81 @@
+{
+  "networks": {
+    "source": 11155111,
+    "reactive": 5318007,
+    "destination": 11155111
+  },
+  "wallet": "0x6b0c7846751c79f4a921e7b619eeb4f058714c1f",
+  "token": "0x4d770c64d73fc6c9d2b3615b7bdc6e3d03e28759",
+  "safe": "0xd80f0034f24e714fe24498def21e93af5127d4b0",
+  "reactive": {
+    "address": "0xf24f9ba51bccea6d3734c846d4ddbf62798750df",
+    "deploymentTx": "0x6f16cec11f22179f504b2e7d23b4661300e27c76005d57388bbff1992b4ba329",
+    "block": 9775622,
+    "status": 1,
+    "fundWei": "150000000000000000"
+  },
+  "stage": "v1 paused after callback OutOfGas; replacement awaiting deployment",
+  "vault": {
+    "address": "0x3a19d1bf53038f0076e6bbdfeb0b04d5e9a4b3b4",
+    "deploymentTx": "0x9cbdcbb02768f3c2683e0ffc35ebf66980dce62678e283cf665a4eaef42afa0d",
+    "block": 12256810,
+    "status": 1,
+    "fundWei": "5000000000000000",
+    "transferCap": "10000000000000000000"
+  },
+  "funding": {
+    "tx": "0xd761321f49ff4708538d370f7ce313087ae013d13af6b1c3386ab929a897d37f",
+    "amount": "10000000000000000000",
+    "block": 12256815,
+    "status": 1
+  },
+  "activation": {
+    "tx": "0xcd8302c156b5ce929c7e4565566e8d09c4c7b7589627e179ada3166c292da073",
+    "block": 9775850,
+    "limit": 3,
+    "status": 1
+  },
+  "trustedTest": {
+    "sourceTx": "0xe3da301463a623f4f908b82e05d7255462fda2cc19d992d61441b708ef9a9c06",
+    "reactiveTx": "0x41b5ea8fc0b3d8bbd8ed77fbe9c199b45a96af1d9052c7b298a072700da86f33",
+    "suspicious": false,
+    "remaining": 2,
+    "alertCount": 0
+  },
+  "strangerTest": {
+    "sourceTx": "0x4af5098d0a1e6b1b2c0797742ed91eb9c7c090d12a9d5320a7465bf60c651285",
+    "sourceBlock": 12256831,
+    "sourceLogIndex": 169,
+    "reactiveTx": "0xbe4e0d55242c10dc1feafc75d118390d56eff9293590f572f38897657b6fc8f6",
+    "eventId": "0xdab503c883bee0ba0972366b5b13df097fea26dbad9437b5de18394b045f6235",
+    "suspicious": true,
+    "remainingAfter": 1,
+    "callbackTx": "0x772aa664a82188be99ab414e120d2112b5f2dadf45dc1a47e89fc7ca3a0215e4",
+    "callbackOutcome": "CallbackFailure; vault subcall OutOfGas"
+  },
+  "lastDestinationCheck": {
+    "callbackRecorded": true,
+    "proxyDebt": "0",
+    "vaultCamp": "10000000000000000000",
+    "safeCamp": "0",
+    "protectedAmount": "0",
+    "simulationSucceeded": true,
+    "note": "Proxy failure event found; empty system getCallbacks was insufficient to establish delivery status"
+  },
+  "gasDiagnosis": {
+    "requestedGas": 500000,
+    "directEstimateGas": 616002,
+    "rpcCallAt500k": "out of gas",
+    "proxyHistoricalReplay": "vault subcall OutOfGas",
+    "replacementDefaultGas": 2000000,
+    "localTestsPassed": 12,
+    "forkProxyWith2m": "passed at Sepolia block 12256831",
+    "forkDirect500k": "did not reproduce failure; local execution differs from node simulation",
+    "oldVaultRecovery": "no owner recovery entrypoint in deployed v1; 10 CAMP still held"
+  },
+  "pause": {
+    "tx": "0x73561cfcc321c0de44efe4b01460a7d6dcff3804e35ead72eb11cef523f88865",
+    "status": 1,
+    "block": 9776781
+  }
+}

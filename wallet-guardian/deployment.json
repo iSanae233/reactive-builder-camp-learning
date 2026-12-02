@@ -1,0 +1,60 @@
+{
+  "networks": {
+    "source": 11155111,
+    "reactive": 5318007,
+    "destination": 11155111
+  },
+  "wallet": "0x6b0c7846751c79f4a921e7b619eeb4f058714c1f",
+  "token": "0x4d770c64d73fc6c9d2b3615b7bdc6e3d03e28759",
+  "safe": "0xd80f0034f24e714fe24498def21e93af5127d4b0",
+  "version": 2,
+  "reactive": {
+    "address": "0xfe9d8bc7f5e67bddd50ef03eb52449178d27f808",
+    "deploymentTx": "0x61fd56e2aaf4dd1f323e4696de290a68a0c836a528ccf764129e03ce6580d6ff",
+    "block": 9776824,
+    "fundWei": "150000000000000000",
+    "status": 1,
+    "callbackGasLimit": 2000000
+  },
+  "stage": "v2 end-to-end testnet protection verified",
+  "vault": {
+    "address": "0x0d3187b79f3509e242f552541b58913cc99aff74",
+    "deploymentTx": "0xbd306e8835664ece4fed2a46bc610aade4d473c619950dd4a4055cceced16eb6",
+    "block": 12256902,
+    "fundWei": "5000000000000000",
+    "transferCap": "10000000000000000000",
+    "status": 1
+  },
+  "funding": {
+    "tx": "0x86a8c9215b507f88e9f25e03df17f92ae8710caef1f9a970a323f381a2654141",
+    "amount": "10000000000000000000",
+    "block": 12256907,
+    "status": 1
+  },
+  "activation": {
+    "tx": "0x4582a427b1175a14076fc22c3a1de43ebfa6dc7c4d97c66a71dec3bee56d5f83",
+    "block": 9776987,
+    "limit": 3,
+    "status": 1
+  },
+  "strangerTest": {
+    "sourceTx": "0xab19f1d59b4033ffeb4574df8277c4feaad4895408fee0d5a41169a0260bbcfd",
+    "sourceBlock": 12256916,
+    "sourceLogIndex": 33,
+    "reactiveTx": "0xce88d7da5cab65ce00d951d00b1aa1f49438804309d5d52e5ce8a2e4a70860dd",
+    "eventId": "0x42cadecd837f48919a46ad4d693221adf6d4cacb648fb1270272c071dabd24d6",
+    "suspicious": true,
+    "callbackTx": "0xd3dda558ae407c8db93b372329e270cdd8fd249394e3717dba471e1ccf0e6e23",
+    "callbackOutcome": "Alert and ProtectionResult(success=true, amount=10 CAMP)"
+  },
+  "verification": {
+    "vaultCamp": "0",
+    "safeCamp": "10000000000000000000",
+    "protectedAmount": "10000000000000000000",
+    "alertCount": 1,
+    "armed": false,
+    "correlation": "same source transaction hash and logIndex 33 in request and Alert",
+    "localTestsPassed": 12,
+    "liveTest": "one stranger transfer and successful automatic protection; trusted control verified on v1"
+  }
+}
