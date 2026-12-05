@@ -18,9 +18,18 @@ V1 仍保留零金额事件不消耗观察次数但产生费用的已知限制�
 ## 验证
 
 - 零金额总预算回归在修复前两项失败，修复后通过。
-- 当前 Foundry 共 64 项通过；Node 共 133 项通过，包含 V1/V2 识别和双参数 start 签名。
-- V1 真实恢复 5 CAMP 的历史证据继续有效；V2 仅完成本地验证，尚未真实部署。不得将 V1 三笔交易当作 V2 已上链的证明。
+- 当前 Foundry 共 64 项通过；Node 共 135 项通过，包含 V1/V2 识别和双参数 start 签名。
+- V2 已独立完成真实部署、零金额/正常事件双预算回归、5 CAMP 恢复及清理；总预算归零而风险次数仍为 1 时自动退订。见 [完整实测](DEPLOYMENT-RECOVERY.md) 和 [V2 JSON](recovery-testnet-run-v2.json)。V1 历史证据另存，两个版本的地址与交易不可混用。
 - 独立 Telegram 适配已具备新恢复引擎的事件和状态通知，真实链只读 dry-run 完成；没有绑定 Bot 或发送真实消息。
 
 - [V2 隔离浏览器验证](dashboard/recovery-budget-v2-verification.json)：使用合成钱包和模拟 RPC 验证双预算 start 请求、六步部署、清理与 390px 布局，无真实交易。
 - [Codex Security 扫描和修复说明](SECURITY-REVIEW.md)：V2 原问题已关闭，V1 限制单独保留。
+
+## 本轮真实计数
+
+| 事件 | 风险次数 | 事件总预算 | 资产恢复 |
+| --- | --- | --- | --- |
+| 启动 `startWithBudget(2, 3)` | 2 | 3 | 无 |
+| [0 CAMP 自转账](https://sepolia.etherscan.io/tx/0x28f8e12ed8f075fa9702786d6072985a06660bd51f641acab13cd8de19c41f40) | 2 | 2 | 无回调，余额不变 |
+| [1 CAMP 自转账](https://sepolia.etherscan.io/tx/0x4b505e37d98e3654a20e8d1b530bbbc48c81d995a5eed9db287f3bc122f4fdd4) | 2 | 1 | 无回调，余额不变 |
+| [2 CAMP 自授权风险事件](https://sepolia.etherscan.io/tx/0xeb86619338129e2d9a774f42d75db6c1d99dd3f75ee799db38a79076e61ef1fc) | 1 | 0 | 恢复 5 CAMP；总预算耗尽后停止并退订 |

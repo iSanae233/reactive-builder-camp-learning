@@ -13,7 +13,7 @@ const dashboardFiles=[
   'vendor/xlsx.mini.min.js','live-fee-quote-verification.json','operational-ui-verification.json'
 ];
 const publicEvidence=['deployment-v3.json','v4-verification.json','observer-deployment.json',
-  'configurable-observer-deployment.json','recovery-testnet-run.json','notifier-dry-run-evidence.txt','NOTIFIER.md'];
+  'configurable-observer-deployment.json','recovery-testnet-run.json','recovery-testnet-run-v1.json','recovery-testnet-run-v2.json','notifier-dry-run-evidence.txt','NOTIFIER.md'];
 const publicPaths=new Map([
   ['/dashboard/','dashboard/index.html'],
   ...dashboardFiles.map(name=>['/dashboard/'+name,'dashboard/'+name]),

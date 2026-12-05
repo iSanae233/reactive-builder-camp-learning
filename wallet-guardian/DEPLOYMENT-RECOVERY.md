@@ -1,54 +1,73 @@
-# Sepolia / Lasna 授权代币恢复：本次部署准备
+# V2：Sepolia / Lasna 真实部署与恢复验证
 
-状态：**prepared，尚未签名部署**。只读 RPC 检查、构造部署模拟和本地合约测试均已完成；这些不是链上部署证据。完整公开参数及模拟结果保存在 [recovery-testnet-run.json](recovery-testnet-run.json)。
+2026-12-05 已完成真实测试网部署、双预算回归、5 CAMP 恢复和授权清理。验证记录：[当前证据](recovery-testnet-run.json)、[V2 固定版本](recovery-testnet-run-v2.json)。这是一次已完成的测试实例，不再监听新事件。
 
-- 热钱包：`0x6b0c7846751c79f4a921e7b619eeb4f058714c1f`。
-- Sepolia CAMP：`0x4d770c64d73fc6c9d2b3615b7bdc6e3d03e28759`，18 decimals。
+## 合约与固定策略
+
+- Lasna（5318007）：[`AllowanceGuardianReactiveV2` 0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3](https://lasna.reactscan.net/address/0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3)。
+- Sepolia（11155111）：[`AllowanceGuardian` 0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4](https://sepolia.etherscan.io/address/0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4)。
+- 热钱包：`0x6b0c7846751c79f4a921e7b619eeb4f058714c1f`；CAMP：`0x4d770c64d73fc6c9d2b3615b7bdc6e3d03e28759`（18 decimals）。
 - 固定冷钱包：`0xd80f0034f24e714fe24498def21e93af5127d4b0`。
-- 转出及授权阈值各 1 CAMP，strict spender 开启；两组额外可信名单为空。Guardian 自身授权和固定冷钱包转账仍按合约规则豁免。
-- 恢复上限 5 CAMP，有效期至 2026-12-06 19:34:13（UTC+8），计划启动观察次数 1。
-- 固定恢复范围为 `min(余额, allowance, 5 CAMP)`；当前测试钱包的 CAMP 余额大于 5，因此本次验证只证明有限额度恢复，不能声称全部余额已经转走。
+- 转出/授权阈值各 1 CAMP，strict spender 开启，额外可信名单为空。恢复上限 5 CAMP；实际划转取 `min(余额, allowance, 上限)`，不是热钱包全部余额。
+- Lasna 部署预存 0.15 lREACT，Sepolia 部署预存 0.02 ETH；两者为执行费用，不是预存 CAMP 到金库。
+- 两份运行时代码、owner、系统/代理、策略哈希和不可变参数均通过只读验证，之后逐笔确认绑定、有限 5 CAMP approve、arm 和启动。
 
-## 已验证的准备
+## 双预算实测
 
-在 2026-12-05 的只读检查中，钱包约有 0.08495 Sepolia ETH、0.67271 lREACT，source nonce=32、Lasna nonce=19，均与 pending nonce 相同。所有数字都是当时快照，签名前需再次核对钱包。
+| 事件 | 风险次数 | 事件总预算 | 资产恢复 |
+| --- | --- | --- | --- |
+| 启动 `startWithBudget(2, 3)` | 2 | 3 | 无 |
+| [0 CAMP 自转账](https://sepolia.etherscan.io/tx/0x28f8e12ed8f075fa9702786d6072985a06660bd51f641acab13cd8de19c41f40) | 2 | 2 | 无回调，余额不变 |
+| [1 CAMP 自转账](https://sepolia.etherscan.io/tx/0x4b505e37d98e3654a20e8d1b530bbbc48c81d995a5eed9db287f3bc122f4fdd4) | 2 | 1 | 无回调，余额不变 |
+| [2 CAMP 自授权风险事件](https://sepolia.etherscan.io/tx/0xeb86619338129e2d9a774f42d75db6c1d99dd3f75ee799db38a79076e61ef1fc) | 1 | 0 | 恢复 5 CAMP；总预算耗尽后停止并退订 |
 
-- Lasna 引擎：预存 0.15 lREACT，RPC 估算部署 gas 1,745,199，所用 gasPrice 112 gwei，估算 gas 加预存约 0.345462288 lREACT。
-- Sepolia Guardian：预存 0.02 Sepolia ETH，RPC 估算 gas 12,471,565，按当时 gasPrice 计算加预存约 0.0200066 ETH；gasPrice 会变化，最终以钱包为准。
-- Lasna 的 4,000,000 gas 创建模拟返回了匹配的运行时代码。Sepolia 的 4,000,000 gas 预算不足，已保留该失败记录；后续 16,000,000 gas 创建模拟已成功返回匹配的 Guardian 运行时代码，并包含预期的不可变 policy hash。两次结果都保留，不把较小预算失败当成部署成功。
-- 两者没有触碰代币 allowance。只有后续的有限 approve 才会给予指定 Guardian 代币支出权限。
+风险次数还剩 1、总预算为 0 时 `active=false`、`cleanupPending=false`，说明本轮由总事件预算触发停止，而不是用完风险次数。零金额与正常事件的 eventId 按源链、policyHash、源交易和 logIndex 重新计算，与各自 Lasna `RecoveryObserved` 匹配；两笔均为 `risk=false`，没有回调请求。
 
-## 签名顺序
+## 恢复与清理
 
-在 Personal 的 Protection 中选择 **Camp recovery · CAMP**，实例以 `f5ccb218` 开头。先连接热钱包并切换 Lasna，再审阅第一步部署。每笔交易请求返回后先核验原收据，再继续；不要因为页面等待就重复发送。
+- [源 Approval](https://sepolia.etherscan.io/tx/0xeb86619338129e2d9a774f42d75db6c1d99dd3f75ee799db38a79076e61ef1fc) → [Lasna 风险判断/回调请求](https://lasna.reactscan.net/tx/0x06ebace315af342ecfc9a869b68d2f081e1130e7186f49334525a30771217e0d) → [Sepolia 恢复 5 CAMP](https://sepolia.etherscan.io/tx/0xd6ac2e6b353fe798fb3fb87f390964a21dc68af25051ec5d951d665dc15ab162)。
+- 三段共享 eventId `0x6be966d231a279dc6d0eb2fccccc198df809f3a193f9754ec9edb8cb2b00f419`；源引用、accepted 和成功 result 均匹配。目标回执含从热钱包至固定冷钱包的实际 ERC-20 Transfer。
+- 冷钱包 27 → 32 CAMP；热钱包 999960 → 999955 CAMP。
+- 本次源事件到恢复的区块时间戳相差 **12 秒**，是单次观测，不是延迟或优先级保证。
+- Guardian `recovered=true`、`armed=false`、`protectedAmount=5 CAMP`、allowance=0；Lasna `active=false`、`remaining=1`、`eventsRemaining=0`、`cleanupPending=false`；两边 debt=0。
+- [撤销测试自授权](https://sepolia.etherscan.io/tx/0x812f012ddfd11d9b1819d97cf472423a8eb3e396b3c1aced237628fd7c2eaa22)后，Guardian 与 self allowance 均为 0。
 
-1. Lasna（5318007）部署引擎，预存 0.15 lREACT。
-2. Sepolia（11155111）部署 Guardian，固定真实引擎地址、同一策略及冷钱包，预存 0.02 ETH。
-3. Lasna 一次性绑定 Guardian。
-4. Sepolia 对 Guardian 有限授权 5 CAMP。
-5. Sepolia owner 调用 arm()。
-6. Lasna start(1)，这里只启用一次正金额观察。页面默认 quota 为 5，签名本次启动前应调整成 1。
+## 全部交易
 
-计划用一次 **向热钱包自身 approve 2 CAMP** 的交易验证 Approval 高风险分支，不把测试代币发送给不可控地址；这是可控触发样例，不代表自身 spender 具有恶意。成功回调后核对 Guardian 的恢复结果、两边代币余额变化及 allowance，再撤销这笔 self allowance。尚未请求该触发交易或任何代币授权签名。
+| 操作 | 网络 | 已确认回执 |
+| --- | --- | --- |
+| deploy-engine | Lasna | [0x48e9ef78d5…](https://lasna.reactscan.net/tx/0x48e9ef78d52621ffdfab3726d7f78d9d0de406f689b84ae1f5694106d624c5ca) |
+| deploy-guardian | Sepolia | [0xb19f041360…](https://sepolia.etherscan.io/tx/0xb19f04136007c8310bfb7d008c0b2bde3218b4e31ed078e1ef5c03b8fb15af18) |
+| approve | Sepolia | [0x043e5f2634…](https://sepolia.etherscan.io/tx/0x043e5f26347293f61248dbde499c3bf20e55d5452cab9d48c2979ee18f0a6dd6) |
+| bind | Lasna | [0xc2ee2e486f…](https://lasna.reactscan.net/tx/0xc2ee2e486f3e673ffc2bc2d4aabbd9f86bd51ba015704c33f302076557020aa5) |
+| arm | Sepolia | [0x7b51793bfe…](https://sepolia.etherscan.io/tx/0x7b51793bfed8ff5e676713ec3816291a99fcf2f44bdc02d4b742db03d59e1db9) |
+| start | Lasna | [0x7fb26f8c3c…](https://lasna.reactscan.net/tx/0x7fb26f8c3cb5a772df6a75e15345416063fc07cf8f31fbe5e72de808cba3ec6a) |
+| zero-transfer | Sepolia | [0x28f8e12ed8…](https://sepolia.etherscan.io/tx/0x28f8e12ed8f075fa9702786d6072985a06660bd51f641acab13cd8de19c41f40) |
+| zero-react | Lasna | [0x4ee6a92974…](https://lasna.reactscan.net/tx/0x4ee6a929748fd27d0643556247cb4f68e8403caba0c978c71fccba81d7d72d15) |
+| normal-transfer | Sepolia | [0x4b505e37d9…](https://sepolia.etherscan.io/tx/0x4b505e37d98e3654a20e8d1b530bbbc48c81d995a5eed9db287f3bc122f4fdd4) |
+| normal-react | Lasna | [0x3dd03c77a3…](https://lasna.reactscan.net/tx/0x3dd03c77a345d3cd7e4561646c0b16244ff34150a3b4c7871ae0a1d73d1ef895) |
+| test-approval | Sepolia | [0xeb86619338…](https://sepolia.etherscan.io/tx/0xeb86619338129e2d9a774f42d75db6c1d99dd3f75ee799db38a79076e61ef1fc) |
+| trigger | Sepolia | [0xeb86619338…](https://sepolia.etherscan.io/tx/0xeb86619338129e2d9a774f42d75db6c1d99dd3f75ee799db38a79076e61ef1fc) |
+| react | Lasna | [0x06ebace315…](https://lasna.reactscan.net/tx/0x06ebace315af342ecfc9a869b68d2f081e1130e7186f49334525a30771217e0d) |
+| recover | Sepolia | [0xd6ac2e6b35…](https://sepolia.etherscan.io/tx/0xd6ac2e6b353fe798fb3fb87f390964a21dc68af25051ec5d951d665dc15ab162) |
+| revoke-test | Sepolia | [0x812f012ddf…](https://sepolia.etherscan.io/tx/0x812f012ddfd11d9b1819d97cf472423a8eb3e396b3c1aced237628fd7c2eaa22) |
 
-实际部署后必须记录真实地址、部署和绑定收据、源事件 → react() → 回调三段证据。预测地址与其他链上的历史合约地址可能相同，不能混用网络。
+## 复现与故障处理
 
-本次没有自动启动安全扫描。本地 12 项新恢复合约测试和整套 126 项 Node 测试通过；真实链路仍待签名后核验。
+`CAST_BINARY=/path/to/cast node script/prepare-recovery-testnet.mjs --v2` 只做 RPC 预检、创建模拟并准备独立 V2 记录。若该记录已有交易会拒绝覆盖；不要重复部署来解决等待页面问题。执行签名由测试钱包持有人完成。
 
-### Dec 5 deployment fee investigation
+Guardian 创建在本次 RPC 估算需要 12,471,553 gas，签名请求包含 20% 余量；4,000,000 的小预算不足以部署它。浏览器工具临时会话结束时 9545 端口会关闭，重新连接前先确认新的签名会话已打开。每次跨链切换都核对站点实际 Chain ID，网络不匹配的会话不会发送交易。
 
-Lasna engine deployment receipt `0xf8840357313952c3efe714a0c739517f4f39e5fdf16659a5c2de67a24455e165` succeeded at `0xdcde7028c098e85ad825af11cb9080f34097655d`; runtime and fixed configuration were verified. It is unbound and inactive.
+费用用尽或产生 debt、回调失败、到期、撤权和退订失败的处理见 [APPROVED-RECOVERY.md](APPROVED-RECOVERY.md) 与 [RECOVERY-WORKFLOW.md](RECOVERY-WORKFLOW.md)。事件总预算不是精确 gas 费用上限，已排队或无效投递仍可能收费。
 
-Sepolia Guardian creation was re-estimated at 12,471,565 gas. A 4,000,000 gas simulation failed during code storage. The frontend previously omitted the estimated gas budget from `eth_sendTransaction`. It now includes a reviewed gas limit with 20% headroom (14,965,878 for this deployment), rechecks the estimate before sending, and refuses increases beyond the reviewed limit. Public RPC `eth_call` with this exact budget returned the pinned 7,265-byte runtime. This establishes a valid simulated deployment; it does not establish that OKX's separate fee service will accept the request. The original wallet failure remains unconfirmed until an actual wallet retry.
+## 历史 V1 与视频
 
-Regression: missing gas budget reproduced by a failing test before the fix; all 127 Node tests pass after the fix. Guardian deployment still requires the user's wallet confirmation. Do not redeploy the already-confirmed Lasna engine.
+[V1 历史记录](recovery-testnet-run-v1.json)保留了先前 22 → 27 CAMP 的恢复及清理，不能与 V2 地址、交易混用。已上传的 [YouTube 视频](https://www.youtube.com/watch?v=7V5vTYFe0zc)录制早于本轮 V2 部署，画面中的真实恢复属于 V1；本页和 V2 JSON 是之后补充的独立真实证据。
 
-### Real testnet recovery verified
+本轮没有新增安全扫描；[既有扫描与修复说明](SECURITY-REVIEW.md)继续区分 V2 修复和保留的 V1 限制。
 
-The signed self-approval of 2 CAMP exceeded the fixed 1 CAMP risk threshold:
+## Demo 截图
 
-- Sepolia trigger: https://sepolia.etherscan.io/tx/0x76bf8a285e79e7cf5614d127cb378ac97940cb833767fbc4221c0b8f653f0d73
-- Lasna reaction: https://lasna.reactscan.net/tx/0xd0c51fbae4a30f798862def96ccbe5da960253b22415dee9059961b06680616f
-- Sepolia recovery: https://sepolia.etherscan.io/tx/0xbf2ee00dada7db1ee203b9dde7f721f78b7818dd61eba03d0ae1dfbde05638bb
+已在 Chrome 中核对版本、金额、预算、清理状态与三段链接。
 
-The risk observation, accepted source reference and successful recovery share event ID `0x76d39b81b4912b2d0ad1e59aeb5b64d80a184592bcbde4b43926ae3c8a0adcfe`. Cold Wallet CAMP increased from 22 to 27. Guardian protectedAmount=5 CAMP, recovered=true, armed=false, remaining allowance=0. Lasna active=false, remaining=0, cleanupPending=false; both contracts debt=0. This proves bounded ERC-20 recovery for this configured test case. Cleanup of the separate 2 CAMP self-allowance requires one final owner transaction.
+![V2 真实恢复记录](dashboard/demo-recovery-v2-record.png)

@@ -36,7 +36,8 @@ export function recoveryDemoState(scenario='ready',now=Date.now()){
 }
 const TX=/^0x[0-9a-f]{64}$/i;
 export function recoveryRunSummary(data){
- if(data?.schema!=='wallet-guardian.recovery-testnet-run.v1'||data.sourceChainId!==11155111||data.reactiveChainId!==5318007||!Array.isArray(data.transactions)||data.transactions.length>30)throw Error('Invalid testnet preparation record');
+ if(!['wallet-guardian.recovery-testnet-run.v1','wallet-guardian.recovery-testnet-run.v2'].includes(data?.schema)||data.sourceChainId!==11155111||data.reactiveChainId!==5318007||!Array.isArray(data.transactions)||data.transactions.length>30)throw Error('Invalid testnet preparation record');
+ if(data.schema==='wallet-guardian.recovery-testnet-run.v2'&&(data.engineVersion!=='AllowanceGuardianReactiveV2'||!Number.isInteger(data.quota)||data.quota<1||data.quota>100||!Number.isInteger(data.eventBudget)||data.eventBudget<data.quota||data.eventBudget>1000))throw Error('Invalid V2 version or budgets');
  const plan=validateRecoveryPlan(data.plan,{allowExpired:true});
  if(plan.config.watched!==normalizeAddress(data.owner)||plan.config.token!==normalizeAddress(data.token)||plan.config.coldWallet!==normalizeAddress(data.coldWallet))throw Error('Deployment identity mismatch');
  if(!Number.isFinite(Date.parse(data.preparedAt)))throw Error('Invalid preparation time');
@@ -54,7 +55,7 @@ export function recoveryRunSummary(data){
   if(data.verification?.matchedSource!==true||data.verification?.recovered!==true||!/^\d+$/.test(data.verification?.protectedAmount??'')||(BigInt(data.verification.protectedAmount)===0n||BigInt(data.verification.protectedAmount)>BigInt(plan.config.maxRecovery))||!actions.every(([action,chain])=>transactions.some(t=>t.action===action&&t.chainId===chain&&t.receiptStatus==='0x1'))||stage!=='contracts-deployed')throw Error('A completed run requires matching successful source, Reactive and target evidence');
   stage='verified';title='Recorded testnet recovery verified';
  }
- return {title,stage,plan,transactions,preparedAt:data.preparedAt,owner:plan.config.watched,coldWallet:plan.config.coldWallet,token:plan.config.token,quota:data.quota,verification:data.verification,cleanup:data.cleanup,timing:data.timing,engineEstimate:data.deploymentEstimates?.engine??null,guardianEstimate:data.deploymentEstimates?.guardian??null};
+ return {title,stage,engineVersion:data.engineVersion??'AllowanceGuardianReactive',eventBudget:data.eventBudget,plan,transactions,preparedAt:data.preparedAt,owner:plan.config.watched,coldWallet:plan.config.coldWallet,token:plan.config.token,quota:data.quota,verification:data.verification,cleanup:data.cleanup,timing:data.timing,engineEstimate:data.deploymentEstimates?.engine??null,guardianEstimate:data.deploymentEstimates?.guardian??null};
 }
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 export function mountRecoveryDemo(){
@@ -76,17 +77,18 @@ export function mountRecoveryDemo(){
   const box=document.getElementById('demo-recovery-testnet-record');box.replaceChildren(el('p','Reading the saved deployment record…'));
   try{
    const response=await fetch('../recovery-testnet-run.json',{cache:'no-store'});if(!response.ok)throw Error('No preparation record');const data=recoveryRunSummary(await response.json());
-   box.replaceChildren(el('span','Actual testnet run · saved record','demo-recovery-kind'),el('h3',data.title),el('p','Prepared '+new Date(data.preparedAt).toLocaleString()+'. The replay above is synthetic and does not change this deployment status.'));
+   box.replaceChildren(el('span','Actual testnet run · '+(data.engineVersion==='AllowanceGuardianReactiveV2'?'V2':'V1')+' saved record','demo-recovery-kind'),el('h3',data.title),el('p','Prepared '+new Date(data.preparedAt).toLocaleString()+'. The replay above is synthetic and does not change this deployment status.'));
    if(data.stage==='verified'){
     const proof=el('div',undefined,'recovery-proof-result');proof.append(el('h4',formatTokenAmount(data.verification.protectedAmount,18)+' CAMP recovered'),el('p','One successful recovery completed. This deployment is no longer protecting new activity.'));
     if(/^\d+$/.test(data.verification.coldBalanceBefore??'')&&/^\d+$/.test(data.verification.coldBalanceAfter??''))proof.append(el('p','Cold Wallet: '+formatTokenAmount(data.verification.coldBalanceBefore,18)+' → '+formatTokenAmount(data.verification.coldBalanceAfter,18)+' CAMP'));
     if(Number.isInteger(data.timing?.sourceToRecoverySeconds)&&data.timing.sourceToRecoverySeconds>=0)proof.append(el('p','Source → recovery: '+data.timing.sourceToRecoverySeconds+' seconds by block timestamps in this run; not a latency guarantee.'));
+    if(data.engineVersion==='AllowanceGuardianReactiveV2'&&data.verification.totalBudgetAutoStopVerified===true)proof.append(el('p','V2 total event budget: '+data.verification.eventsRemainingAfterStop+'. Risk decisions remaining: '+data.verification.riskRemainingAfterStop+'. Monitoring stopped; subscriptions cleaned up.'));
     proof.append(el('p',data.cleanup?.selfRevocation==='verified'?'Test self-allowance cleared. Guardian allowance was consumed by recovery.':'Test cleanup not verified in this record.'));box.append(proof);
    }
    const primaryActions=['trigger','react','recover'];
    const appendTx=(container,tx)=>{const a=el('a',tx.action+' · '+(tx.receiptStatus==='0x1'?'successful receipt recorded':'not confirmed'));a.href=(tx.chainId===5318007?'https://lasna.reactscan.net/tx/':'https://sepolia.etherscan.io/tx/')+tx.hash;a.target='_blank';a.rel='noopener noreferrer';container.append(a);};
    for(const action of primaryActions){const tx=data.transactions.find(t=>t.action===action);if(tx)appendTx(box,tx);}
-   const scope=el('dl',undefined,'recovery-policy-grid');for(const [label,value]of [['Owner',data.owner],['CAMP token',data.token],['Fixed Cold Wallet',data.coldWallet],['Recovery cap',formatTokenAmount(data.plan.config.maxRecovery,18)+' CAMP'],['Expires',new Date(Number(data.plan.config.expiresAt)*1000).toLocaleString()],['Observation quota',String(data.quota)]]){const d=el('div');d.append(el('dt',label),el('dd',value));scope.append(d);}box.append(scope);
+   const scope=el('dl',undefined,'recovery-policy-grid');for(const [label,value]of [['Owner',data.owner],['CAMP token',data.token],['Fixed Cold Wallet',data.coldWallet],['Recovery cap',formatTokenAmount(data.plan.config.maxRecovery,18)+' CAMP'],['Expires',new Date(Number(data.plan.config.expiresAt)*1000).toLocaleString()],[data.engineVersion==='AllowanceGuardianReactiveV2'?'Initial risk quota':'Observation quota',String(data.quota)],...(data.engineVersion==='AllowanceGuardianReactiveV2'?[['Initial event budget',String(data.eventBudget)]]:[])]){const d=el('div');d.append(el('dt',label),el('dd',value));scope.append(d);}box.append(scope);
    for(const [name,quote] of [['Lasna engine',data.engineEstimate],['Sepolia Guardian',data.guardianEstimate]])if(quote&&/^\d+$/.test(quote.gasPlusFundingWei??''))box.append(el('p',name+': estimated deployment gas + initial funding '+formatTokenAmount(quote.gasPlusFundingWei,18)+' '+(name==='Lasna engine'?'lREACT':'Sepolia ETH')+'. Wallet gas costs may change.'));
    const history=el('details',undefined,'demo-recovery-history');history.append(el('summary','Deployment, setup and cleanup receipts'));for(const tx of data.transactions.filter(t=>!primaryActions.includes(t.action)))appendTx(history,tx);box.append(history);
    if(data.stage!=='verified')box.append(el('p','No completed recovery is claimed for this new run. Predicted addresses and gas simulations do not prove deployment.','recovery-notice'));

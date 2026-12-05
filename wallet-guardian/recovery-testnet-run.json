@@ -1,7 +1,8 @@
 {
-  "schema": "wallet-guardian.recovery-testnet-run.v1",
+  "schema": "wallet-guardian.recovery-testnet-run.v2",
+  "engineVersion": "AllowanceGuardianReactiveV2",
   "status": "verified",
-  "preparedAt": "2026-12-05T11:36:09.798Z",
+  "preparedAt": "2026-12-05T14:21:15.116Z",
   "sourceChainId": 11155111,
   "reactiveChainId": 5318007,
   "owner": "0x6b0c7846751c79f4a921e7b619eeb4f058714c1f",
@@ -9,7 +10,7 @@
   "coldWallet": "0xd80f0034f24e714fe24498def21e93af5127d4b0",
   "profile": {
     "id": "11155111:0x6b0c7846751c79f4a921e7b619eeb4f058714c1f:0x4d770c64d73fc6c9d2b3615b7bdc6e3d03e28759",
-    "name": "Camp recovery \u00b7 CAMP",
+    "name": "Camp recovery · CAMP",
     "address": "0x6b0c7846751c79f4a921e7b619eeb4f058714c1f",
     "token": "0x4d770c64d73fc6c9d2b3615b7bdc6e3d03e28759",
     "chainId": 11155111,
@@ -26,7 +27,7 @@
     "trustedSpenders": [],
     "allowDelegation": false,
     "trustedDelegates": [],
-    "description": "Personal wallet \u00b7 ERC-20 observation policy"
+    "description": "Personal wallet · ERC-20 observation policy"
   },
   "destination": {
     "id": "11155111:0xd80f0034f24e714fe24498def21e93af5127d4b0",
@@ -48,52 +49,52 @@
       "transferLimit": "1000000000000000000",
       "approvalLimit": "1000000000000000000",
       "maxRecovery": "5000000000000000000",
-      "expiresAt": "1796556853",
+      "expiresAt": "1796566874",
       "strictSpender": true,
       "knownRecipients": [],
       "trustedSpenders": []
     },
     "note": "One successful recovery of min(wallet balance, remaining allowance, fixed cap). Owner approves a finite ERC-20 amount and separately arms the Guardian. Fixed cold wallet; no custody deposit."
   },
-  "quota": 1,
-  "personalInstanceId": "f5ccb218-9e6a-4ffa-928e-f553d9956fee",
+  "quota": 2,
+  "eventBudget": 3,
   "initial": {
     "source": {
       "chainId": 11155111,
-      "block": "12275701",
-      "balanceWei": "84954467144250669",
-      "nonce": 32,
-      "gasPriceWei": "530422"
+      "block": "12276425",
+      "balanceWei": "44947811941772350",
+      "nonce": 38,
+      "gasPriceWei": "1265040"
     },
     "reactive": {
       "chainId": 5318007,
-      "block": "10009961",
-      "balanceWei": "672714779995574607",
-      "nonce": 19,
+      "block": "10019055",
+      "balanceWei": "2408468175995574607",
+      "nonce": 22,
       "gasPriceWei": "112000000000"
     },
-    "tokenBalance": "999965000000000000000000",
+    "tokenBalance": "999960000000000000000000",
     "selfAllowance": "0"
   },
   "predicted": {
-    "engine": "0xdcde7028c098e85ad825af11cb9080f34097655d",
-    "guardian": "0x0472c359871b21dfee89d19385012c99b673609c"
+    "engine": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+    "guardian": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4"
   },
   "deploymentEstimates": {
     "engine": {
-      "gasUnits": "1745199",
+      "gasUnits": "1815363",
       "gasPriceWei": "112000000000",
-      "estimatedGasCostWei": "195462288000000000",
+      "estimatedGasCostWei": "203320656000000000",
       "deploymentFundingWei": "150000000000000000",
-      "gasPlusFundingWei": "345462288000000000",
-      "creationBytes": 9491
+      "gasPlusFundingWei": "353320656000000000",
+      "creationBytes": 9821
     },
     "guardian": {
-      "gasUnits": "12471565",
-      "gasPriceWei": "530422",
-      "estimatedGasCostWei": "6615192450430",
+      "gasUnits": "12471553",
+      "gasPriceWei": "1265040",
+      "estimatedGasCostWei": "15777013407120",
       "deploymentFundingWei": "20000000000000000",
-      "gasPlusFundingWei": "20006615192450430",
+      "gasPlusFundingWei": "20015777013407120",
       "creationBytes": 10617
     }
   },
@@ -105,171 +106,403 @@
     "AllowanceGuardianReactive": {
       "maskedSha256": "1351052138575c5da45f435fcbd9e2ace8317c19f226dfbbf61ca86f4cde38d7",
       "runtimeLength": 6736
+    },
+    "AllowanceGuardianReactiveV2": {
+      "maskedSha256": "33cf09173ec6ad3b8c30e4b5889cd345c1106f24c05dfed899f5613a35e691f8",
+      "runtimeLength": 7059
     }
   },
   "transactions": [
     {
       "action": "deploy-engine",
       "chainId": 5318007,
-      "hash": "0xf8840357313952c3efe714a0c739517f4f39e5fdf16659a5c2de67a24455e165",
+      "hash": "0x48e9ef78d52621ffdfab3726d7f78d9d0de406f689b84ae1f5694106d624c5ca",
       "receiptStatus": "0x1",
-      "contractAddress": "0xdcde7028c098e85ad825af11cb9080f34097655d",
-      "blockNumber": "0x98c264"
+      "contractAddress": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+      "blockNumber": "0x98e160"
     },
     {
       "action": "deploy-guardian",
       "chainId": 11155111,
-      "hash": "0x05dc3e62748080ca3414cdffb9dc34a44f0f5c363694340f0cdcfc5cbc64ffce",
+      "hash": "0xb19f04136007c8310bfb7d008c0b2bde3218b4e31ed078e1ef5c03b8fb15af18",
       "receiptStatus": "0x1",
-      "contractAddress": "0xf269c19d6033856d8fc93a3e30c61f58791b3820",
-      "blockNumber": "0xbb50ac"
-    },
-    {
-      "action": "arm",
-      "chainId": 11155111,
-      "hash": "0xe63466ef1556488a42d26045fa4a1d84bbf69be9da527ebd4b2bf1d887224b88",
-      "receiptStatus": "0x1",
-      "blockNumber": "0xbb50b7"
-    },
-    {
-      "action": "start",
-      "chainId": 5318007,
-      "hash": "0xcc91c05492ed4f23bbb4eb46443fc0f870976ee13ec237a1f6f563e7da0c12d7",
-      "receiptStatus": "0x1",
-      "blockNumber": "0x98c6b7"
-    },
-    {
-      "action": "bind",
-      "chainId": 5318007,
-      "hash": "0xbcb6bedd76fb03f9afbbf253ea98a7238959b695cdc8a332c3db7dc91c3e8087",
-      "receiptStatus": "0x1",
-      "blockNumber": "0x98c64d"
+      "contractAddress": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4",
+      "blockNumber": "0xbb52e6"
     },
     {
       "action": "approve",
       "chainId": 11155111,
-      "hash": "0xf2a70fdf143fe02f6fcdfa65d6c5b0a62300963de02435d17c45e0e67d839efd",
+      "hash": "0x043e5f26347293f61248dbde499c3bf20e55d5452cab9d48c2979ee18f0a6dd6",
       "receiptStatus": "0x1",
-      "blockNumber": "0xbb50b5"
+      "blockNumber": "0xbb52f1"
+    },
+    {
+      "action": "bind",
+      "chainId": 5318007,
+      "hash": "0xc2ee2e486f3e673ffc2bc2d4aabbd9f86bd51ba015704c33f302076557020aa5",
+      "receiptStatus": "0x1",
+      "blockNumber": "0x98e38d"
+    },
+    {
+      "action": "arm",
+      "chainId": 11155111,
+      "hash": "0x7b51793bfed8ff5e676713ec3816291a99fcf2f44bdc02d4b742db03d59e1db9",
+      "receiptStatus": "0x1",
+      "blockNumber": "0xbb5307"
+    },
+    {
+      "action": "start",
+      "chainId": 5318007,
+      "hash": "0x7fb26f8c3cb5a772df6a75e15345416063fc07cf8f31fbe5e72de808cba3ec6a",
+      "receiptStatus": "0x1",
+      "blockNumber": "0x98e445"
+    },
+    {
+      "action": "zero-transfer",
+      "chainId": 11155111,
+      "hash": "0x28f8e12ed8f075fa9702786d6072985a06660bd51f641acab13cd8de19c41f40",
+      "receiptStatus": "0x1",
+      "blockNumber": "0xbb531e"
+    },
+    {
+      "action": "zero-react",
+      "chainId": 5318007,
+      "hash": "0x4ee6a929748fd27d0643556247cb4f68e8403caba0c978c71fccba81d7d72d15",
+      "receiptStatus": "0x1",
+      "blockNumber": "0x98e510"
+    },
+    {
+      "action": "normal-transfer",
+      "chainId": 11155111,
+      "hash": "0x4b505e37d98e3654a20e8d1b530bbbc48c81d995a5eed9db287f3bc122f4fdd4",
+      "receiptStatus": "0x1",
+      "blockNumber": "0xbb5328"
+    },
+    {
+      "action": "normal-react",
+      "chainId": 5318007,
+      "hash": "0x3dd03c77a345d3cd7e4561646c0b16244ff34150a3b4c7871ae0a1d73d1ef895",
+      "receiptStatus": "0x1",
+      "blockNumber": "0x98e597"
+    },
+    {
+      "action": "test-approval",
+      "chainId": 11155111,
+      "hash": "0xeb86619338129e2d9a774f42d75db6c1d99dd3f75ee799db38a79076e61ef1fc",
+      "receiptStatus": "0x1",
+      "blockNumber": "0xbb5330"
     },
     {
       "action": "trigger",
       "chainId": 11155111,
-      "hash": "0x76bf8a285e79e7cf5614d127cb378ac97940cb833767fbc4221c0b8f653f0d73",
+      "hash": "0xeb86619338129e2d9a774f42d75db6c1d99dd3f75ee799db38a79076e61ef1fc",
       "receiptStatus": "0x1",
-      "blockNumber": "0xbb50d4",
-      "timestamp": 1796473512,
+      "blockNumber": "0xbb5330",
+      "timestamp": 1796481852,
       "gasUsed": "128090"
     },
     {
       "action": "react",
       "chainId": 5318007,
-      "hash": "0xd0c51fbae4a30f798862def96ccbe5da960253b22415dee9059961b06680616f",
+      "hash": "0x06ebace315af342ecfc9a869b68d2f081e1130e7186f49334525a30771217e0d",
       "receiptStatus": "0x1",
-      "blockNumber": "0x98c806",
-      "timestamp": 1796473512,
-      "gasUsed": "297445"
+      "blockNumber": "0x98e5ef",
+      "timestamp": 1796481852,
+      "gasUsed": "302626"
     },
     {
       "action": "recover",
       "chainId": 11155111,
-      "hash": "0xbf2ee00dada7db1ee203b9dde7f721f78b7818dd61eba03d0ae1dfbde05638bb",
+      "hash": "0xd6ac2e6b353fe798fb3fb87f390964a21dc68af25051ec5d951d665dc15ab162",
       "receiptStatus": "0x1",
-      "blockNumber": "0xbb50d5",
-      "timestamp": 1796473536,
-      "gasUsed": "356614"
+      "blockNumber": "0xbb5331",
+      "timestamp": 1796481864,
+      "gasUsed": "356590"
     },
     {
-      "action": "revoke-test-self-approval",
+      "action": "revoke-test",
       "chainId": 11155111,
-      "hash": "0x80d97e0a3248fc00b54561f9d218b49cdb2a69b354bf5379709ddff2faa08a31",
+      "hash": "0x812f012ddfd11d9b1819d97cf472423a8eb3e396b3c1aced237628fd7c2eaa22",
       "receiptStatus": "0x1",
-      "blockNumber": "0xbb50df"
+      "blockNumber": "0xbb533d"
     }
   ],
-  "note": "Real testnet bounded recovery and cleanup verified: exact source event, Lasna reaction, successful Sepolia callback, Transfer log and cold balance increase match. Guardian allowance and test self-allowance are zero; this one-shot instance has ended.",
-  "cappedCreationSimulations": {
-    "checkedAt": "2026-12-05T11:42:17.026Z",
-    "engine": {
-      "gasCap": 4000000,
-      "runtimeMatchesPinnedBuild": true,
-      "returnedBytes": 6736
-    },
-    "guardian": {
-      "gasCap": 4000000,
-      "error": "out of gas: gas required exceeds: 4000000"
-    },
-    "guardianAtEstimatedBudget": {
-      "gasCap": 16000000,
-      "runtimeMatchesPinnedBuild": true,
-      "containsExpectedImmutablePolicyHash": true,
-      "returnedBytes": 7265
-    }
-  },
+  "note": "V2 dual-budget behavior, real 5 CAMP recovery, budget-driven auto-unsubscribe, zero remaining Guardian and test self-allowances, and zero debt verified. This one-shot instance is complete and no longer monitoring new activity.",
   "engine": {
-    "address": "0xdcde7028c098e85ad825af11cb9080f34097655d",
+    "address": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+    "policyHash": "0x27eb788ebaf002d2c092fe14453e1d6e7aa2ed28e545565a41cdfc9751eddb36",
+    "guardian": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4",
+    "active": false,
+    "remaining": "1",
+    "cleanupPending": false,
+    "budgetMode": "risk-and-events",
+    "eventsRemaining": "0",
+    "block": "10020525",
+    "balance": "84320800000000000",
+    "debt": "0",
+    "reserves": "0",
     "runtimeVerified": true
-  },
-  "gasFixVerification": {
-    "checkedAt": "2026-12-05T12:14:07.347Z",
-    "gasEstimate": "12471565",
-    "gasLimit": "14965878",
-    "guardianCreationRuntimeVerified": true
   },
   "guardian": {
-    "address": "0xf269c19d6033856d8fc93a3e30c61f58791b3820",
-    "runtimeVerified": true
-  },
-  "latestPair": {
-    "guardian": "0xf269c19d6033856d8fc93a3e30c61f58791b3820",
-    "reactive": "0xdcde7028c098e85ad825af11cb9080f34097655d",
-    "policyHash": "0x68a786811e8ab626ef465d035d1f48b7e2e4ac731d963e32be9841bc5d1a6e11",
-    "allowance": "5000000000000000000",
-    "armed": true,
+    "guardian": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4",
+    "reactive": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+    "policyHash": "0x27eb788ebaf002d2c092fe14453e1d6e7aa2ed28e545565a41cdfc9751eddb36",
+    "allowance": "0",
+    "armed": false,
     "activated": true,
     "cancelled": false,
-    "recovered": false,
-    "armedAtBlock": "12275895",
-    "protectedAmount": "0",
-    "sourceBlock": "12275900",
-    "engine": {
-      "address": "0xdcde7028c098e85ad825af11cb9080f34097655d",
-      "policyHash": "0x68a786811e8ab626ef465d035d1f48b7e2e4ac731d963e32be9841bc5d1a6e11",
-      "guardian": "0xf269c19d6033856d8fc93a3e30c61f58791b3820",
-      "active": true,
-      "remaining": "1",
-      "cleanupPending": false,
-      "block": "10012366"
+    "recovered": true,
+    "armedAtBlock": "12276487",
+    "protectedAmount": "5000000000000000000",
+    "sourceBlock": "12276542",
+    "balance": "19999494157800282",
+    "debt": "0",
+    "reserves": "0",
+    "ownerBalance": "999955000000000000000000",
+    "coldBalance": "32000000000000000000",
+    "address": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4",
+    "runtimeVerified": true
+  },
+  "checkpoints": {
+    "finiteApproval": {
+      "guardian": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4",
+      "reactive": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+      "policyHash": "0x27eb788ebaf002d2c092fe14453e1d6e7aa2ed28e545565a41cdfc9751eddb36",
+      "allowance": "5000000000000000000",
+      "armed": false,
+      "activated": false,
+      "cancelled": false,
+      "recovered": false,
+      "armedAtBlock": "0",
+      "protectedAmount": "0",
+      "sourceBlock": "12276465",
+      "engine": {
+        "address": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+        "policyHash": "0x27eb788ebaf002d2c092fe14453e1d6e7aa2ed28e545565a41cdfc9751eddb36",
+        "guardian": "0x0000000000000000000000000000000000000000",
+        "active": false,
+        "remaining": "0",
+        "cleanupPending": false,
+        "budgetMode": "risk-and-events",
+        "eventsRemaining": "0",
+        "block": "10019570"
+      }
+    },
+    "bound": {
+      "guardian": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4",
+      "reactive": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+      "policyHash": "0x27eb788ebaf002d2c092fe14453e1d6e7aa2ed28e545565a41cdfc9751eddb36",
+      "allowance": "5000000000000000000",
+      "armed": false,
+      "activated": false,
+      "cancelled": false,
+      "recovered": false,
+      "armedAtBlock": "0",
+      "protectedAmount": "0",
+      "sourceBlock": "12276479",
+      "engine": {
+        "address": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+        "policyHash": "0x27eb788ebaf002d2c092fe14453e1d6e7aa2ed28e545565a41cdfc9751eddb36",
+        "guardian": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4",
+        "active": false,
+        "remaining": "0",
+        "cleanupPending": false,
+        "budgetMode": "risk-and-events",
+        "eventsRemaining": "0",
+        "block": "10019745"
+      }
+    },
+    "armed": {
+      "guardian": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4",
+      "reactive": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+      "policyHash": "0x27eb788ebaf002d2c092fe14453e1d6e7aa2ed28e545565a41cdfc9751eddb36",
+      "allowance": "5000000000000000000",
+      "armed": true,
+      "activated": true,
+      "cancelled": false,
+      "recovered": false,
+      "armedAtBlock": "12276487",
+      "protectedAmount": "0",
+      "sourceBlock": "12276488",
+      "engine": {
+        "address": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+        "policyHash": "0x27eb788ebaf002d2c092fe14453e1d6e7aa2ed28e545565a41cdfc9751eddb36",
+        "guardian": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4",
+        "active": false,
+        "remaining": "0",
+        "cleanupPending": false,
+        "budgetMode": "risk-and-events",
+        "eventsRemaining": "0",
+        "block": "10019844"
+      }
+    },
+    "started": {
+      "guardian": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4",
+      "reactive": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+      "policyHash": "0x27eb788ebaf002d2c092fe14453e1d6e7aa2ed28e545565a41cdfc9751eddb36",
+      "allowance": "5000000000000000000",
+      "armed": true,
+      "activated": true,
+      "cancelled": false,
+      "recovered": false,
+      "armedAtBlock": "12276487",
+      "protectedAmount": "0",
+      "sourceBlock": "12276495",
+      "engine": {
+        "address": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+        "policyHash": "0x27eb788ebaf002d2c092fe14453e1d6e7aa2ed28e545565a41cdfc9751eddb36",
+        "guardian": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4",
+        "active": true,
+        "remaining": "2",
+        "cleanupPending": false,
+        "budgetMode": "risk-and-events",
+        "eventsRemaining": "3",
+        "block": "10019925"
+      }
+    },
+    "zero-transfer": {
+      "verified": true,
+      "eventId": "0x0ca9c78da9e08293d192def35b5731839ff845008fe524abc94558b08d7bd53f",
+      "sourceHash": "0x28f8e12ed8f075fa9702786d6072985a06660bd51f641acab13cd8de19c41f40",
+      "sourceLogIndex": "291",
+      "reactHash": "0x4ee6a929748fd27d0643556247cb4f68e8403caba0c978c71fccba81d7d72d15",
+      "observation": {
+        "kind": "observed",
+        "id": "0x0ca9c78da9e08293d192def35b5731839ff845008fe524abc94558b08d7bd53f",
+        "chainId": 5318007,
+        "tx": "0x4ee6a929748fd27d0643556247cb4f68e8403caba0c978c71fccba81d7d72d15",
+        "block": "10020112",
+        "blockHash": "0x06fd661b1f9247f3edb77445430b6290dfe281837b118f69841078865000b67d",
+        "logIndex": "1",
+        "amount": "0",
+        "risk": false,
+        "counterparty": "0x6b0c7846751c79f4a921e7b619eeb4f058714c1f"
+      },
+      "noCallback": true,
+      "snapshot": {
+        "checkedAt": 1796481668068,
+        "engine": {
+          "address": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+          "policyHash": "0x27eb788ebaf002d2c092fe14453e1d6e7aa2ed28e545565a41cdfc9751eddb36",
+          "guardian": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4",
+          "active": true,
+          "remaining": "2",
+          "cleanupPending": false,
+          "budgetMode": "risk-and-events",
+          "eventsRemaining": "2",
+          "block": "10020163",
+          "balance": "134775600000000000",
+          "debt": "0",
+          "reserves": "0"
+        },
+        "source": {
+          "guardian": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4",
+          "reactive": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+          "policyHash": "0x27eb788ebaf002d2c092fe14453e1d6e7aa2ed28e545565a41cdfc9751eddb36",
+          "allowance": "5000000000000000000",
+          "armed": true,
+          "activated": true,
+          "cancelled": false,
+          "recovered": false,
+          "armedAtBlock": "12276487",
+          "protectedAmount": "0",
+          "sourceBlock": "12276513",
+          "balance": "20000000000000000",
+          "debt": "0",
+          "reserves": "0",
+          "ownerBalance": "999960000000000000000000",
+          "coldBalance": "27000000000000000000"
+        },
+        "errors": {}
+      }
+    },
+    "normal-transfer": {
+      "verified": true,
+      "eventId": "0x616289c1d2f3a5999c922a8028bc9ff1a849aa4bd0ac7896440ad890c157a7b6",
+      "sourceHash": "0x4b505e37d98e3654a20e8d1b530bbbc48c81d995a5eed9db287f3bc122f4fdd4",
+      "sourceLogIndex": "418",
+      "reactHash": "0x3dd03c77a345d3cd7e4561646c0b16244ff34150a3b4c7871ae0a1d73d1ef895",
+      "observation": {
+        "kind": "observed",
+        "id": "0x616289c1d2f3a5999c922a8028bc9ff1a849aa4bd0ac7896440ad890c157a7b6",
+        "chainId": 5318007,
+        "tx": "0x3dd03c77a345d3cd7e4561646c0b16244ff34150a3b4c7871ae0a1d73d1ef895",
+        "block": "10020247",
+        "blockHash": "0x645426f78503bba92f0bc0b257ae7bbd68673477ce3444ef10f2cc03fbff42e2",
+        "logIndex": "1",
+        "amount": "1000000000000000000",
+        "risk": false,
+        "counterparty": "0x6b0c7846751c79f4a921e7b619eeb4f058714c1f"
+      },
+      "noCallback": true,
+      "snapshot": {
+        "checkedAt": 1796481779120,
+        "engine": {
+          "address": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+          "policyHash": "0x27eb788ebaf002d2c092fe14453e1d6e7aa2ed28e545565a41cdfc9751eddb36",
+          "guardian": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4",
+          "active": true,
+          "remaining": "2",
+          "cleanupPending": false,
+          "budgetMode": "risk-and-events",
+          "eventsRemaining": "1",
+          "block": "10020267",
+          "balance": "119531400000000000",
+          "debt": "0",
+          "reserves": "0"
+        },
+        "source": {
+          "guardian": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4",
+          "reactive": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+          "policyHash": "0x27eb788ebaf002d2c092fe14453e1d6e7aa2ed28e545565a41cdfc9751eddb36",
+          "allowance": "5000000000000000000",
+          "armed": true,
+          "activated": true,
+          "cancelled": false,
+          "recovered": false,
+          "armedAtBlock": "12276487",
+          "protectedAmount": "0",
+          "sourceBlock": "12276521",
+          "balance": "20000000000000000",
+          "debt": "0",
+          "reserves": "0",
+          "ownerBalance": "999960000000000000000000",
+          "coldBalance": "27000000000000000000"
+        },
+        "errors": {}
+      }
     }
   },
-  "checkedAt": "2026-12-05T12:25:48.055Z",
-  "latestSnapshot": {
-    "checkedAt": 1796473542961,
+  "subscriptionStartBlock": "10019925",
+  "baseline": {
+    "checkedAt": 1796481467867,
     "engine": {
-      "address": "0xdcde7028c098e85ad825af11cb9080f34097655d",
-      "policyHash": "0x68a786811e8ab626ef465d035d1f48b7e2e4ac731d963e32be9841bc5d1a6e11",
-      "guardian": "0xf269c19d6033856d8fc93a3e30c61f58791b3820",
-      "active": false,
-      "remaining": "0",
+      "address": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+      "policyHash": "0x27eb788ebaf002d2c092fe14453e1d6e7aa2ed28e545565a41cdfc9751eddb36",
+      "guardian": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4",
+      "active": true,
+      "remaining": "2",
       "cleanupPending": false,
-      "block": "10012705",
-      "balance": "115307700000000000",
+      "budgetMode": "risk-and-events",
+      "eventsRemaining": "3",
+      "block": "10019976",
+      "balance": "150000000000000000",
       "debt": "0",
       "reserves": "0"
     },
     "source": {
-      "guardian": "0xf269c19d6033856d8fc93a3e30c61f58791b3820",
-      "reactive": "0xdcde7028c098e85ad825af11cb9080f34097655d",
-      "policyHash": "0x68a786811e8ab626ef465d035d1f48b7e2e4ac731d963e32be9841bc5d1a6e11",
-      "allowance": "0",
-      "armed": false,
+      "guardian": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4",
+      "reactive": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+      "policyHash": "0x27eb788ebaf002d2c092fe14453e1d6e7aa2ed28e545565a41cdfc9751eddb36",
+      "allowance": "5000000000000000000",
+      "armed": true,
       "activated": true,
       "cancelled": false,
-      "recovered": true,
-      "armedAtBlock": "12275895",
-      "protectedAmount": "5000000000000000000",
-      "sourceBlock": "12275925",
-      "balance": "19999743399138752",
+      "recovered": false,
+      "armedAtBlock": "12276487",
+      "protectedAmount": "0",
+      "sourceBlock": "12276500",
+      "balance": "20000000000000000",
       "debt": "0",
       "reserves": "0",
       "ownerBalance": "999960000000000000000000",
@@ -277,14 +510,29 @@
     },
     "errors": {}
   },
-  "liveRecoveryEvents": [
+  "verification": {
+    "matchedSource": true,
+    "recovered": true,
+    "protectedAmount": "5000000000000000000",
+    "coldBalanceBefore": "27000000000000000000",
+    "coldBalanceAfter": "32000000000000000000",
+    "ownerBalanceBefore": "999960000000000000000000",
+    "ownerBalanceAfter": "999955000000000000000000",
+    "eventId": "0x6be966d231a279dc6d0eb2fccccc198df809f3a193f9754ec9edb8cb2b00f419",
+    "zeroEventBudgetVerified": true,
+    "normalEventBudgetVerified": true,
+    "totalBudgetAutoStopVerified": true,
+    "riskRemainingAfterStop": "1",
+    "eventsRemainingAfterStop": "0"
+  },
+  "recoveryEvents": [
     {
       "kind": "observed",
-      "id": "0x76d39b81b4912b2d0ad1e59aeb5b64d80a184592bcbde4b43926ae3c8a0adcfe",
+      "id": "0x6be966d231a279dc6d0eb2fccccc198df809f3a193f9754ec9edb8cb2b00f419",
       "chainId": 5318007,
-      "tx": "0xd0c51fbae4a30f798862def96ccbe5da960253b22415dee9059961b06680616f",
-      "block": "10012678",
-      "blockHash": "0xd571c45dfb4bcf38ffd779504d29f00eaf0af405a7ed8a1445bb271d5b0cfb76",
+      "tx": "0x06ebace315af342ecfc9a869b68d2f081e1130e7186f49334525a30771217e0d",
+      "block": "10020335",
+      "blockHash": "0x31d35a4315ba18a97b3a2d3d78d3ab9347caf6cf22c62c80f038d2b871742e27",
       "logIndex": "1",
       "amount": "2000000000000000000",
       "risk": true,
@@ -292,62 +540,119 @@
     },
     {
       "kind": "callback",
-      "id": "0x76d39b81b4912b2d0ad1e59aeb5b64d80a184592bcbde4b43926ae3c8a0adcfe",
+      "id": "0x6be966d231a279dc6d0eb2fccccc198df809f3a193f9754ec9edb8cb2b00f419",
       "chainId": 5318007,
-      "tx": "0xd0c51fbae4a30f798862def96ccbe5da960253b22415dee9059961b06680616f",
-      "block": "10012678",
-      "blockHash": "0xd571c45dfb4bcf38ffd779504d29f00eaf0af405a7ed8a1445bb271d5b0cfb76",
+      "tx": "0x06ebace315af342ecfc9a869b68d2f081e1130e7186f49334525a30771217e0d",
+      "block": "10020335",
+      "blockHash": "0x31d35a4315ba18a97b3a2d3d78d3ab9347caf6cf22c62c80f038d2b871742e27",
       "logIndex": "3",
       "attempt": "1",
       "requested": true
     },
     {
       "kind": "accepted",
-      "id": "0x76d39b81b4912b2d0ad1e59aeb5b64d80a184592bcbde4b43926ae3c8a0adcfe",
+      "id": "0x6be966d231a279dc6d0eb2fccccc198df809f3a193f9754ec9edb8cb2b00f419",
       "chainId": 11155111,
-      "tx": "0xbf2ee00dada7db1ee203b9dde7f721f78b7818dd61eba03d0ae1dfbde05638bb",
-      "block": "12275925",
-      "blockHash": "0xd4cc5c81fcdc2714228a44768aa68e9d1e75b031af01126b7ce36a3fa00897d8",
-      "logIndex": "359",
-      "sourceBlock": "12275924",
-      "sourceTx": "0x76bf8a285e79e7cf5614d127cb378ac97940cb833767fbc4221c0b8f653f0d73",
-      "sourceIndex": "529"
+      "tx": "0xd6ac2e6b353fe798fb3fb87f390964a21dc68af25051ec5d951d665dc15ab162",
+      "block": "12276529",
+      "blockHash": "0xd91bc56f4defe076045d05365678dc26f10776dec158ead21c9be9af3f995555",
+      "logIndex": "16",
+      "sourceBlock": "12276528",
+      "sourceTx": "0xeb86619338129e2d9a774f42d75db6c1d99dd3f75ee799db38a79076e61ef1fc",
+      "sourceIndex": "86"
     },
     {
       "kind": "result",
-      "id": "0x76d39b81b4912b2d0ad1e59aeb5b64d80a184592bcbde4b43926ae3c8a0adcfe",
+      "id": "0x6be966d231a279dc6d0eb2fccccc198df809f3a193f9754ec9edb8cb2b00f419",
       "chainId": 11155111,
-      "tx": "0xbf2ee00dada7db1ee203b9dde7f721f78b7818dd61eba03d0ae1dfbde05638bb",
-      "block": "12275925",
-      "blockHash": "0xd4cc5c81fcdc2714228a44768aa68e9d1e75b031af01126b7ce36a3fa00897d8",
-      "logIndex": "361",
+      "tx": "0xd6ac2e6b353fe798fb3fb87f390964a21dc68af25051ec5d951d665dc15ab162",
+      "block": "12276529",
+      "blockHash": "0xd91bc56f4defe076045d05365678dc26f10776dec158ead21c9be9af3f995555",
+      "logIndex": "18",
       "success": true,
       "amount": "5000000000000000000",
       "reason": "recovered to fixed cold wallet"
     }
   ],
-  "trigger": {
-    "hash": "0x76bf8a285e79e7cf5614d127cb378ac97940cb833767fbc4221c0b8f653f0d73",
-    "receiptStatus": "0x1",
-    "blockNumber": "0xbb50d4"
-  },
-  "verification": {
-    "matchedSource": true,
-    "recovered": true,
-    "protectedAmount": "5000000000000000000",
-    "coldBalanceBefore": "22000000000000000000",
-    "coldBalanceAfter": "27000000000000000000",
-    "eventId": "0x76d39b81b4912b2d0ad1e59aeb5b64d80a184592bcbde4b43926ae3c8a0adcfe"
+  "finalSnapshot": {
+    "checkedAt": 1796482056327,
+    "engine": {
+      "address": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+      "policyHash": "0x27eb788ebaf002d2c092fe14453e1d6e7aa2ed28e545565a41cdfc9751eddb36",
+      "guardian": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4",
+      "active": false,
+      "remaining": "1",
+      "cleanupPending": false,
+      "budgetMode": "risk-and-events",
+      "eventsRemaining": "0",
+      "block": "10020525",
+      "balance": "84320800000000000",
+      "debt": "0",
+      "reserves": "0"
+    },
+    "source": {
+      "guardian": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4",
+      "reactive": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+      "policyHash": "0x27eb788ebaf002d2c092fe14453e1d6e7aa2ed28e545565a41cdfc9751eddb36",
+      "allowance": "0",
+      "armed": false,
+      "activated": true,
+      "cancelled": false,
+      "recovered": true,
+      "armedAtBlock": "12276487",
+      "protectedAmount": "5000000000000000000",
+      "sourceBlock": "12276542",
+      "balance": "19999494157800282",
+      "debt": "0",
+      "reserves": "0",
+      "ownerBalance": "999955000000000000000000",
+      "coldBalance": "32000000000000000000"
+    },
+    "errors": {}
   },
   "recoveryTransferVerified": true,
   "timing": {
     "sourceToReactSeconds": 0,
-    "sourceToRecoverySeconds": 24
+    "sourceToRecoverySeconds": 12
   },
   "cleanup": {
     "guardianAllowance": "0",
     "selfAllowance": "0",
     "selfRevocation": "verified",
-    "hash": "0x80d97e0a3248fc00b54561f9d218b49cdb2a69b354bf5379709ddff2faa08a31"
+    "engineActive": false,
+    "cleanupPending": false,
+    "remainingRisk": "1",
+    "eventsRemaining": "0",
+    "hash": "0x812f012ddfd11d9b1819d97cf472423a8eb3e396b3c1aced237628fd7c2eaa22"
+  },
+  "verifiedAt": "2026-12-05T14:47:40.708Z",
+  "deploymentVerification": {
+    "engine": {
+      "address": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+      "policyHash": "0x27eb788ebaf002d2c092fe14453e1d6e7aa2ed28e545565a41cdfc9751eddb36",
+      "guardian": "0x0000000000000000000000000000000000000000",
+      "active": false,
+      "remaining": "0",
+      "cleanupPending": false,
+      "budgetMode": "risk-and-events",
+      "eventsRemaining": "0",
+      "block": "10019426",
+      "runtimeVerified": true
+    },
+    "guardian": {
+      "guardian": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4",
+      "reactive": "0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3",
+      "policyHash": "0x27eb788ebaf002d2c092fe14453e1d6e7aa2ed28e545565a41cdfc9751eddb36",
+      "allowance": "0",
+      "armed": false,
+      "activated": false,
+      "cancelled": false,
+      "recovered": false,
+      "armedAtBlock": "0",
+      "protectedAmount": "0",
+      "sourceBlock": "12276454",
+      "address": "0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4",
+      "runtimeVerified": true
+    }
   }
 }

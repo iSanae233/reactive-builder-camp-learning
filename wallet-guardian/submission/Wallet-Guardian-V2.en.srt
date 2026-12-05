@@ -1,0 +1,119 @@
+1
+00:00:00,000 --> 00:00:04,000
+Set your recovery boundaries in advance.
+
+2
+00:00:04,000 --> 00:00:08,000
+Reactive watches ERC-20 activity and requests bounded recovery to your fixed cold wallet.
+
+3
+00:00:08,000 --> 00:00:12,000
+I want my wallet rules to work while I am offline.
+
+4
+00:00:12,000 --> 00:00:16,000
+The owner chooses the token, risk thresholds, recovery limit and destination.
+
+5
+00:00:16,000 --> 00:00:22,000
+Sepolia emits a Transfer or Approval event. Reactive evaluates the rule on Lasna.
+
+6
+00:00:22,000 --> 00:00:28,000
+Reactive requests an authenticated callback to the Sepolia Guardian.
+
+7
+00:00:28,000 --> 00:00:34,000
+This saved interface record shows the successful V2 testnet run.
+
+8
+00:00:34,000 --> 00:00:40,000
+The Guardian moved 5 CAMP directly from the watched wallet to its fixed cold wallet.
+
+9
+00:00:40,000 --> 00:00:45,000
+The trigger was a finite approval to my own test address.
+
+10
+00:00:45,000 --> 00:00:50,000
+Its 2 CAMP amount exceeded the configured 1 CAMP threshold.
+
+11
+00:00:50,000 --> 00:00:56,000
+The onlySystem-protected react() validates and deduplicates the source event.
+
+12
+00:00:56,000 --> 00:01:02,000
+It evaluates the policy and requests recovery through requestCallbackV_1_0.
+
+13
+00:01:02,000 --> 00:01:08,000
+The Guardian checks both callback identities and the activated policy.
+
+14
+00:01:08,000 --> 00:01:14,000
+It transfers the smallest of the wallet balance, remaining allowance and fixed cap.
+
+15
+00:01:14,000 --> 00:01:19,000
+The saved receipt and balance checks agree: 5 CAMP recovered.
+
+16
+00:01:19,000 --> 00:01:24,000
+The observed source-to-recovery block timestamp difference was 12 seconds in this run.
+
+17
+00:01:24,000 --> 00:01:30,000
+Protection separates deployment, binding, finite approval, activation and monitoring.
+
+18
+00:01:30,000 --> 00:01:36,000
+Each setup transaction requires the owner to review and confirm it.
+
+19
+00:01:36,000 --> 00:01:41,000
+The token, cold wallet, recovery cap and expiry are fixed for an instance.
+
+20
+00:01:41,000 --> 00:01:46,000
+The owner can revoke the token allowance to remove recovery permission.
+
+21
+00:01:46,000 --> 00:01:51,000
+The interface distinguishes pending, recovered, revoked and stopped states.
+
+22
+00:01:51,000 --> 00:01:56,000
+This synthetic test illustrates the completed state; it is not another real recovery.
+
+23
+00:01:56,000 --> 00:02:02,000
+Zero-value and normal events preserved risk quota while spending total budget.
+
+24
+00:02:02,000 --> 00:02:08,000
+The risk event recovered 5 CAMP, then stopped at total budget zero with one risk decision still remaining.
+
+25
+00:02:08,000 --> 00:02:13,000
+An isolated release check passed all 64 Foundry tests and 135 Node tests.
+
+26
+00:02:13,000 --> 00:02:18,000
+The repository includes reproduction steps, security notes and real V2 receipts.
+
+27
+00:02:18,000 --> 00:02:23,000
+Recovery stays within the remaining allowance and cap.
+
+28
+00:02:23,000 --> 00:02:28,000
+It cannot reverse completed transfers or guarantee priority. Native ETH and EIP-7702 are observation-only.
+
+29
+00:02:28,000 --> 00:02:33,000
+The browser configures and inspects. Reactive evaluates events and requests the recovery action.
+
+30
+00:02:33,000 --> 00:02:38,000
+Source code and the complete transaction loop are available on GitHub.

@@ -1,0 +1,21 @@
+{
+  "validation": "fresh isolated archive of staged project, official Reactive dependency cloned at pinned commit, fresh Solidity build",
+  "testedStagedTree": "3b172051bf9f6c683f8deede1cb8a0ef26292330",
+  "sourceContentSha256": "3db4938d359d2de8a42b52d79afa9c0d2cba841412e4b4f241de3314dc6e164d",
+  "sourceFiles": 81,
+  "reactiveLibraryCommit": "3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8",
+  "solc": "0.8.29+commit.ab55807c",
+  "foundryTests": {
+    "passed": 64,
+    "failed": 0,
+    "skipped": 0
+  },
+  "nodeTests": {
+    "passed": 135,
+    "failed": 0,
+    "skipped": 0
+  },
+  "realTransactionsSentDuringReleaseCheck": false,
+  "v2Evidence": "recovery-testnet-run-v2.json; separate real deployment and one-shot 5 CAMP recovery with zero/normal event checks and total-budget auto-stop",
+  "video": "V2 1080p120; owner will upload and replace platform source manually"
+}

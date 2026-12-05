@@ -6,9 +6,9 @@ Prepared for [Reactive Omni Buildathon](https://dorahacks.io/hackathon/reactive-
 
 - 官方截止：**2026-12-06 04:00 UTC+8**。页面通用描述中的 December 5 不等于本地午夜；以活动时间轴为准。
 - 官方要求：公开开源仓库、已部署地址、源事件到回调的完整交易链路、**不足 3 分钟的 Demo 视频**。
-- 当前代码及本材料已发布至学习仓库的 `wallet-guardian/`。参赛主线为**已真实验证的 V1 恢复链路 + 本地验证的 V2 双预算增强**，不得写成 V2 已部署。
-- 尚无公开视频 URL。先按 [VIDEO-SCRIPT.md](VIDEO-SCRIPT.md) 录制并上传至 YouTube、Vimeo、Loom 或提供公开可访问的直接视频文件链接；不要把本机 localhost 地址填成线上 Demo。
-- 本文件中的英文段落可粘贴到对应表单。未代创建 BUIDL，也未勾选协议或点击 Submit for Review。
+- 当前代码及本材料已发布至学习仓库的 `wallet-guardian/`。参赛主线为**V2 已真实验证的双预算恢复链路**，V1 记录与旧视频单独保留。
+- 用户已上传 [YouTube 视频](https://www.youtube.com/watch?v=7V5vTYFe0zc)并创建 BUIDL。该视频录制于本次 V2 部署前，真实恢复画面属于历史 V1；当前参赛说明使用下面的独立 V2 交易。
+- 本文件中的英文段落可粘贴到对应表单。用户已创建 BUIDL；本材料不代表活动最终提交，未代勾选协议或点击 Submit for Review。
 
 ## Create a new Build — public fields
 
@@ -40,7 +40,9 @@ https://github.com/iSanae233/reactive-builder-camp-learning/tree/main/wallet-gua
 
 ### Video
 
-**待录制并上传：这里必须填写真实可访问的视频 URL，不能填写本文件链接或 localhost。**
+https://www.youtube.com/watch?v=7V5vTYFe0zc
+
+此旧链接展示 V1。新的 V2 1080p120 成片、封面和中英文字幕已准备，见 [VIDEO-V2.md](VIDEO-V2.md)；用户手动上传替换后，将本字段更新为新视频 URL。
 
 ### Website
 
@@ -64,21 +66,25 @@ The Lasna contract subscribes to Sepolia ERC-20 Transfer and Approval events, fi
 
 **A real end-to-end result**
 
-On Sepolia, I signed a finite 2 CAMP approval to my own test address. It exceeded the configured 1 CAMP threshold and produced a risk decision on Lasna. The callback then moved 5 CAMP directly from the watched wallet to its configured cold wallet. The cold-wallet balance increased from 22 to 27 CAMP, matching the ERC-20 Transfer log and Guardian success event. The engine stopped at its configured observation limit. Guardian allowance was consumed, and the separate test self-allowance was subsequently cleared.
+On Sepolia, I signed a finite 2 CAMP approval to my own test address. It exceeded the configured 1 CAMP threshold and produced a risk decision on Lasna. The callback then moved 5 CAMP directly from the watched wallet to its configured cold wallet. The cold-wallet balance increased from 27 to 32 CAMP, matching the ERC-20 Transfer log and Guardian success event. The V2 engine stopped when its total valid-event budget reached zero, while one risk decision remained. Guardian allowance was consumed, and the separate test self-allowance was subsequently cleared.
 
-The source-to-recovery block timestamp difference was 24 seconds in this run. This is one observed test, not a latency guarantee or a claim of front-running protection.
+The source-to-recovery block timestamp difference was 12 seconds in this run. This is one observed test, not a latency guarantee or a claim of front-running protection.
 
 **What users can configure and inspect**
 
 The Personal workspace starts empty and stores wallet names, token settings and recovery preferences locally. It separates read-only Production monitoring from Dev Testing. Protection guides users through deployment, binding, finite approval, activation and subscription, with a separate review and wallet confirmation for every transaction. It shows recoverable coverage, expiry, execution funding, debt and stopped/completed states. A separate Demo presents real receipts alongside clearly labelled synthetic replay scenarios.
 
-The newer V2 engine separates risk-decision quota from a total valid-event budget. Normal and zero-value events do not use risk quota; valid zero-value events still count toward the total ceiling. Either limit stops monitoring. V2 is implemented and locally tested, but has not been deployed. The real transaction proof above belongs to V1. A read-only Telegram adapter also supports recovery events and lifecycle notices; it was exercised against real chain data in dry-run mode without binding a bot or sending messages.
+The newer V2 engine separates risk-decision quota from a total valid-event budget. Normal and zero-value events do not use risk quota; valid zero-value events still count toward the total ceiling. Either limit stops monitoring. V2 is deployed and independently verified on Lasna and Sepolia. With startWithBudget(2, 3), zero-value and normal transfers preserved risk quota while spending total budget. The risk event recovered 5 CAMP and exhausted the total budget; active=false, remaining=1, eventsRemaining=0 and cleanupPending=false. The earlier V1 run and video remain historical evidence. A read-only Telegram adapter also supports recovery events and lifecycle notices; it was exercised against real chain data in dry-run mode without binding a bot or sending messages.
 
 **Validation and scope**
 
-The current code passes 64 Foundry tests and 133 Node tests, with isolated browser regression coverage for the deployment workflow and V2 budget selection. Codex Security review found a zero-value fee-exhaustion exposure, which is fixed in V2; the legacy V1 limitation is explicitly retained in the security notes.
+The current code passes 64 Foundry tests and 135 Node tests, with isolated browser regression coverage for the deployment workflow and V2 budget selection. Codex Security review found a zero-value fee-exhaustion exposure, which is fixed in V2; the legacy V1 limitation is explicitly retained in the security notes.
 
 This is a Sepolia/Lasna prototype for supported standard ERC-20 tokens. It cannot reverse completed transfers, guarantee transaction priority or recover more than the remaining consented allowance and fixed cap. Native ETH and EIP-7702 account state are observation-only. No mainnet protection or production security certification is claimed.
+
+**Video context**
+
+The uploaded video was recorded before the V2 deployment and shows the earlier V1 recovery (22 to 27 CAMP). The independent V2 proof above is the subsequent run (27 to 32 CAMP).
 
 **Links**
 
@@ -97,37 +103,37 @@ Set It and Forget It
 ### Deployed contract addresses, and which network (Reactive mainnet or Lasna)?
 
 Reactive Lasna testnet (chain ID 5318007):
-AllowanceGuardianReactive V1 — 0xdcde7028c098e85ad825af11cb9080f34097655d
-https://lasna.reactscan.net/address/0xdcde7028c098e85ad825af11cb9080f34097655d
+AllowanceGuardianReactiveV2 — 0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3
+https://lasna.reactscan.net/address/0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3
 
 Ethereum Sepolia (chain ID 11155111):
-AllowanceGuardian — 0xf269c19d6033856d8fc93a3e30c61f58791b3820
-https://sepolia.etherscan.io/address/0xf269c19d6033856d8fc93a3e30c61f58791b3820
+AllowanceGuardian — 0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4
+https://sepolia.etherscan.io/address/0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4
 
 Configured CAMP ERC-20 token on Sepolia:
 0x4d770c64d73fc6c9d2b3615b7bdc6e3d03e28759
 
-The tested V1 instance completed its one-shot recovery and stopped. The repository also contains a newer V2 dual-budget engine, locally verified but not deployed. No Reactive mainnet deployment is claimed.
+The V2 instance completed its one-shot recovery and stopped at its total-event ceiling. Guardian and test self-allowances are zero. Its risk quota still has 1 remaining, while total event budget is 0. No Reactive mainnet deployment is claimed.
 
 ### Transaction hashes showing the full loop, from origin event to callback
 
 1. Origin event — Sepolia approve(self, 2 CAMP):
-https://sepolia.etherscan.io/tx/0x76bf8a285e79e7cf5614d127cb378ac97940cb833767fbc4221c0b8f653f0d73
+https://sepolia.etherscan.io/tx/0xeb86619338129e2d9a774f42d75db6c1d99dd3f75ee799db38a79076e61ef1fc
 
 2. Reactive decision and callback request — Lasna:
-https://lasna.reactscan.net/tx/0xd0c51fbae4a30f798862def96ccbe5da960253b22415dee9059961b06680616f
+https://lasna.reactscan.net/tx/0x06ebace315af342ecfc9a869b68d2f081e1130e7186f49334525a30771217e0d
 
 3. Guardian callback and actual 5 CAMP recovery — Sepolia:
-https://sepolia.etherscan.io/tx/0xbf2ee00dada7db1ee203b9dde7f721f78b7818dd61eba03d0ae1dfbde05638bb
+https://sepolia.etherscan.io/tx/0xd6ac2e6b353fe798fb3fb87f390964a21dc68af25051ec5d951d665dc15ab162
 
-The matching event ID is 0x76d39b81b4912b2d0ad1e59aeb5b64d80a184592bcbde4b43926ae3c8a0adcfe. Cold Wallet 0xd80f0034f24e714fe24498def21e93af5127d4b0 increased from 22 to 27 CAMP. The callback Transfer log and recovered=true/protectedAmount=5 CAMP agree.
+The matching event ID is 0x6be966d231a279dc6d0eb2fccccc198df809f3a193f9754ec9edb8cb2b00f419. Cold Wallet 0xd80f0034f24e714fe24498def21e93af5127d4b0 increased from 27 to 32 CAMP. The callback Transfer log and recovered=true/protectedAmount=5 CAMP agree.
 
 Test self-allowance cleanup:
-https://sepolia.etherscan.io/tx/0x80d97e0a3248fc00b54561f9d218b49cdb2a69b354bf5379709ddff2faa08a31
+https://sepolia.etherscan.io/tx/0x812f012ddfd11d9b1819d97cf472423a8eb3e396b3c1aced237628fd7c2eaa22
 
 ### For Every Second Counts: what full-loop latency did you measure, and how?
 
-Not applicable to my selected Set It and Forget It track. For reference, the measured Sepolia source-to-recovery block timestamp difference was 24 seconds in one successful run. I compared timestamps for the source and callback receipts, rather than subtracting block counts across chains. This is not a guaranteed service latency.
+Not applicable to my selected Set It and Forget It track. For reference, the measured Sepolia source-to-recovery block timestamp difference was 12 seconds in one successful run. I compared timestamps for the source and callback receipts, rather than subtracting block counts across chains. This is not a guaranteed service latency.
 
 ### Was this your first time building with Reactive? Your first smart contract?
 
@@ -148,9 +154,9 @@ No — solo project.
 ## 最后检查
 
 - [ ] GitHub 项目路径、许可证、代码和交易证据可公开访问。
-- [ ] 补入不足三分钟的真实公开视频 URL，并在未登录窗口测试可访问。
-- [ ] 录制时明确标注：真实恢复证据为 V1，V2 只完成本地测试。
-- [ ] 在 DoraHacks 创建 BUIDL，并将它关联到本活动的 Set It and Forget It 赛道。
+- [x] 用户已上传不足三分钟的视频；提交前再检查链接无需额外权限可观看。
+- [x] 当前 V2 独立实测与旧视频 V1 画面明确分开；下方地址和交易属于 V2。
+- [x] 用户已创建 BUIDL；提交表单选择 Set It and Forget It。
 - [ ] 本人阅读并确认平台协议，最后提交并检查实际提交状态。
 
 本材料的生成和 GitHub 推送不代表已向 DoraHacks 提交成功。

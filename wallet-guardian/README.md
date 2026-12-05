@@ -2,28 +2,30 @@
 
 本项目属于 Track 2 个人自动化。以 Reactive Omni 为链上风险判断引擎，为个人钱包的 ERC-20 异常转账和合约授权提供可配置、可核验的告警。新增的测试网自动恢复由用户先向 Guardian 授予有限 ERC-20 额度并主动启用；Reactive 判断规则命中后请求回调，将热钱包中额度范围内的剩余代币转到固定冷钱包，无需预存代币进金库。只读观察器仍不持有资产权限；历史 V3 独立测试金库与新恢复路径分开。
 
-[DoraHacks 填写材料](submission/DORAHACKS.md) · [2:40 演示脚本](submission/VIDEO-SCRIPT.md) · [安全扫描与修复说明](SECURITY-REVIEW.md) · [参赛交付索引](SUBMISSION.md) · [Reactive-first 产品架构与正式版设计方向](PRODUCT-DIRECTION.md) · [授权代币自动恢复：配置、验证与故障处理](APPROVED-RECOVERY.md) · [Protection 向导、应急与版本替换](RECOVERY-WORKFLOW.md)
+[DoraHacks 填写材料](submission/DORAHACKS.md) · [V2 视频与上传文案](submission/VIDEO-V2.md) · [安全扫描与修复说明](SECURITY-REVIEW.md) · [参赛交付索引](SUBMISSION.md) · [Reactive-first 产品架构与正式版设计方向](PRODUCT-DIRECTION.md) · [授权代币自动恢复：配置、验证与故障处理](APPROVED-RECOVERY.md) · [Protection 向导、应急与版本替换](RECOVERY-WORKFLOW.md)
 
 ## 当前代码：双预算引擎 V2
 
-新部署默认采用 [V2 双预算引擎](DESIGN-V2.md)：风险次数与总事件预算分开，正常和零金额事件不消耗风险次数，但有效零金额事件计入总预算，避免绕过事件处理上限。当前 **64 项 Foundry、133 项 Node 测试通过**。V2 尚未真实部署；下方 5 CAMP 恢复证据属于已完成并停止的 V1 实例。
+新部署默认采用 [V2 双预算引擎](DESIGN-V2.md)：风险次数与总事件预算分开，正常和零金额事件不消耗风险次数，但有效零金额事件计入总预算，避免绕过事件处理上限。当前 **64 项 Foundry、135 项 Node 测试通过**。V2 已在 Lasna 真实部署，并验证零金额、正常事件、实际恢复和总预算自动退订；下方是 V2 独立交易证据。
 
 ## 已验证的主线：授权代币自动恢复
 
-2026-12-05 在真实测试网跑通 **Sepolia Approval → Lasna 风险判断 → Sepolia Guardian 自动划转**。用户事先授予有限 5 CAMP 权限，2 CAMP 测试自授权超过 1 CAMP 阈值后，Guardian 将 5 CAMP 从热钱包直接划转至固定冷钱包；冷钱包余额从 22 增至 27 CAMP。没有预存代币到金库。
+2026-12-05 使用 **V2 双预算引擎**跑通 Sepolia Approval → Lasna 风险判断 → Sepolia Guardian 自动划转。有限授权上限 5 CAMP，2 CAMP 测试自授权超过 1 CAMP 阈值后，实际恢复 5 CAMP，冷钱包 **27 → 32 CAMP**。
 
 | 环节 | 已确认交易 |
 | --- | --- |
-| 源事件 | [Sepolia 2 CAMP 自授权](https://sepolia.etherscan.io/tx/0x76bf8a285e79e7cf5614d127cb378ac97940cb833767fbc4221c0b8f653f0d73) |
-| Reactive 判断 | [Lasna react() 与回调请求](https://lasna.reactscan.net/tx/0xd0c51fbae4a30f798862def96ccbe5da960253b22415dee9059961b06680616f) |
-| 目标动作 | [Sepolia 恢复 5 CAMP](https://sepolia.etherscan.io/tx/0xbf2ee00dada7db1ee203b9dde7f721f78b7818dd61eba03d0ae1dfbde05638bb) |
-| 测试清理 | [approve(self, 0) 已确认](https://sepolia.etherscan.io/tx/0x80d97e0a3248fc00b54561f9d218b49cdb2a69b354bf5379709ddff2faa08a31) |
+| 源事件 | [Sepolia 2 CAMP 自授权](https://sepolia.etherscan.io/tx/0xeb86619338129e2d9a774f42d75db6c1d99dd3f75ee799db38a79076e61ef1fc) |
+| Reactive 判断 | [Lasna react() 与回调请求](https://lasna.reactscan.net/tx/0x06ebace315af342ecfc9a869b68d2f081e1130e7186f49334525a30771217e0d) |
+| 目标动作 | [Sepolia 恢复 5 CAMP](https://sepolia.etherscan.io/tx/0xd6ac2e6b353fe798fb3fb87f390964a21dc68af25051ec5d951d665dc15ab162) |
+| 测试清理 | [approve(self, 0)](https://sepolia.etherscan.io/tx/0x812f012ddfd11d9b1819d97cf472423a8eb3e396b3c1aced237628fd7c2eaa22) |
 
-- [Lasna 引擎](https://lasna.reactscan.net/address/0xdcde7028c098e85ad825af11cb9080f34097655d) / [Sepolia Guardian](https://sepolia.etherscan.io/address/0xf269c19d6033856d8fc93a3e30c61f58791b3820)：回执、固定规则和运行时代码已核验。
-- Guardian recovered=true、armed=false、剩余授权为 0；Lasna active=false、remaining=0、cleanupPending=false，两侧 debt=0。**本实例已完成一次保护，不再持续保护新事件。** 测试自授权也已清零。
-- 单次源链到回调区块时间差 24 秒；这是测试观测，不能作为延迟保证。相同秒级区块时间戳不能说明端到端即时完成。
-- 主线是固定 ERC-20、固定冷钱包、有限额度、到期和一次成功恢复。原生 ETH / EIP-7702 是只读观察；CEX 自动划转、Permit2 全面覆盖及主网保护未提供。
-- [公开验证记录](recovery-testnet-run.json) · [部署与故障排查](DEPLOYMENT-RECOVERY.md)。恢复代码和只读通知程序不需要浏览器保持打开；通知程序需独立运行。
+- [Lasna V2 引擎](https://lasna.reactscan.net/address/0x0e731c6f4c0077b19f2d810af2ca2558de1a9fe3) / [Sepolia Guardian](https://sepolia.etherscan.io/address/0x17cd176e6b2399ad205c0e88e105f8f6a4b7abc4)：回执、固定规则和运行时代码均已核验。
+- `startWithBudget(2,3)` 后，0 CAMP 和 1 CAMP 自转账均保留风险次数、各扣总预算 1；风险事件使总预算归零并退订，仍剩 1 次风险额度。
+- Guardian recovered=true、armed=false、allowance=0；Lasna active=false、remaining=1、eventsRemaining=0、cleanupPending=false，两侧 debt=0，self allowance=0。**本实例已完成一次保护，不再持续保护新事件。**
+- 本次源链到恢复区块时间差 **12 秒**；这是单次观测，不保证延迟或交易优先级。
+- 固定 ERC-20、固定冷钱包、有限额度、有效期和一次恢复；原生 ETH / EIP-7702 仍为只读观察，未提供主网保护。
+- [当前验证记录](recovery-testnet-run.json) · [V2 固定记录](recovery-testnet-run-v2.json) · [完整部署/预算回归](DEPLOYMENT-RECOVERY.md) · [V1 历史证据](recovery-testnet-run-v1.json)。
+- [已上传视频](https://www.youtube.com/watch?v=7V5vTYFe0zc)录制于 V2 部署前，展示 V1 的 22 → 27 CAMP；当前 V2 证据独立更新，不能混用版本。
 
 ```mermaid
 sequenceDiagram
@@ -36,7 +38,7 @@ sequenceDiagram
     R->>G: requestCallbackV_1_0
     G->>G: 代理和发送者鉴权 + 授权/限额/有效期检查
     G->>C: transferFrom 热钱包 5 CAMP
-    Note over R,G: 单次恢复完成，观察额度耗尽并退订
+    Note over R,G: 单次恢复完成，总事件预算耗尽并退订
 ```
 
 ## 历史演进与其他功能（2026-12-05）
@@ -121,7 +123,7 @@ Wallets 将新的监控配置限定为 Hot Wallet（按网络和资产定义告�
 
 Protection 已改为六步部署向导，提供用户主动连接 / 切网、分步审阅与收据确认、两端费用和保护范围状态、固定策略与本地草稿对照、确认后的执行记录、受控重试、执行资金补充及独立应急区。部署历史持久化保存，可导出 / 导入；新草稿不会覆盖旧地址。页面在新实例授权 / 激活前检查旧 Guardian 已关闭且 allowance 为零。Sepolia 关闭与撤权不依赖 Lasna RPC，Lasna 暂停不依赖 Sepolia。两个合约和部署字节码保持不变，不提供代理升级。
 
-验证：当前完整回归 64 项 Foundry、133 项 Node；隔离浏览器模拟两轮设置与旧实例清理，完整说明见 [RECOVERY-WORKFLOW.md](RECOVERY-WORKFLOW.md)。新版真实部署与恢复已完成，见上方三段交易证据。
+验证：当前完整回归 64 项 Foundry、135 项 Node；隔离浏览器模拟两轮设置与旧实例清理，完整说明见 [RECOVERY-WORKFLOW.md](RECOVERY-WORKFLOW.md)。新版真实部署与恢复已完成，见上方三段交易证据。
 
 ### 新增：将热钱包剩余授权代币转到固定冷钱包（本地验证）
 
@@ -139,7 +141,7 @@ Sepolia 标准 ERC-20 Transfer / Approval（topic1 = 热钱包）
 
 - 合约：[AllowanceGuardian.sol](src/AllowanceGuardian.sol)、[AllowanceGuardianReactive.sol](src/AllowanceGuardianReactive.sol)、[RecoveryPolicy.sol](src/RecoveryPolicy.sol)。
 - [本地 Foundry 回归](forge-test-approved-recovery.txt)：**58 项通过**，包括新增 12 项；验证 20 个测试代币在正常转出 1、异常转出 2 后，剩余 17 直接进入冷钱包，以及认证、撤销、上限、重放、到期、关闭及转账失败回滚。
-- [Node 回归](dashboard/test-output.txt)：**133 项通过**；[新增前端测试](dashboard/allowance-recovery.test.mjs)覆盖 ABI、固定地址、有限授权、网络/账户变化及签名顺序。隔离 Chrome 中用合成地址和模拟钱包/RPC 验证六步流程、结果读取及移动端布局，未发送真实交易。
+- [Node 回归](dashboard/test-output.txt)：**135 项通过**；[新增前端测试](dashboard/allowance-recovery.test.mjs)覆盖 ABI、固定地址、有限授权、网络/账户变化及签名顺序。隔离 Chrome 中用合成地址和模拟钱包/RPC 验证六步流程、结果读取及移动端布局，未发送真实交易。
 - **新版合约已在真实 Sepolia / Lasna 完成端到端恢复及清理。** 历史 V2/V3 证据单独保留；主网交付仍需独立人工安全审查。Telegram worker 已增加恢复引擎只读适配，本次仅 dry-run，未绑定真实 Bot。
 - 详细安装顺序、故障处理、费用范围与能力限制见 [APPROVED-RECOVERY.md](APPROVED-RECOVERY.md)。
 

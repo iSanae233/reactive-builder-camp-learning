@@ -1,0 +1,22 @@
+{
+  "page": "http://127.0.0.1:8770/dashboard/demo.html#protection",
+  "method": "Chrome Computer Use DOM inspection and full-page screenshot",
+  "version": "AllowanceGuardianReactiveV2",
+  "visibleState": "Recorded testnet recovery verified",
+  "coldWalletBefore": "27 CAMP",
+  "coldWalletAfter": "32 CAMP",
+  "protectedAmount": "5 CAMP",
+  "sourceToRecoverySeconds": 12,
+  "initialRiskQuota": 2,
+  "initialEventBudget": 3,
+  "riskRemainingAfterStop": 1,
+  "eventsRemainingAfterStop": 0,
+  "cleanup": "Test self-allowance cleared; Guardian allowance consumed",
+  "primaryHashes": {
+    "trigger": "0xeb86619338129e2d9a774f42d75db6c1d99dd3f75ee799db38a79076e61ef1fc",
+    "react": "0x06ebace315af342ecfc9a869b68d2f081e1130e7186f49334525a30771217e0d",
+    "recover": "0xd6ac2e6b353fe798fb3fb87f390964a21dc68af25051ec5d951d665dc15ab162"
+  },
+  "screenshot": "demo-recovery-v2-record.png",
+  "syntheticReplayRemainsSeparate": true
+}
