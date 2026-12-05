@@ -6,7 +6,7 @@ Prepared for [Reactive Omni Buildathon](https://dorahacks.io/hackathon/reactive-
 
 - 官方截止：**2026-12-06 04:00 UTC+8**。页面通用描述中的 December 5 不等于本地午夜；以活动时间轴为准。
 - 官方要求：公开开源仓库、已部署地址、源事件到回调的完整交易链路、**不足 3 分钟的 Demo 视频**。
-- 当前代码及本材料准备提交至学习仓库的 `wallet-guardian/`。参赛主线为**已真实验证的 V1 恢复链路 + 本地验证的 V2 双预算增强**，不得写成 V2 已部署。
+- 当前代码及本材料已发布至学习仓库的 `wallet-guardian/`。参赛主线为**已真实验证的 V1 恢复链路 + 本地验证的 V2 双预算增强**，不得写成 V2 已部署。
 - 尚无公开视频 URL。先按 [VIDEO-SCRIPT.md](VIDEO-SCRIPT.md) 录制并上传至 YouTube、Vimeo、Loom 或提供公开可访问的直接视频文件链接；不要把本机 localhost 地址填成线上 Demo。
 - 本文件中的英文段落可粘贴到对应表单。未代创建 BUIDL，也未勾选协议或点击 Submit for Review。
 
@@ -48,7 +48,7 @@ https://github.com/iSanae233/reactive-builder-camp-learning/tree/main/wallet-gua
 
 ### Logo
 
-可选择表单提供的 Letter（W）或 Default。现有页面盾牌标记属于项目 UI；本包不声称已有上传后的 Logo 资源。
+点击 Upload Logo，使用现有页面盾牌标记导出的 [PNG](assets/wallet-guardian-logo.png) 或 [SVG](assets/wallet-guardian-logo.svg)。PNG 为 512 × 512；若上传框不接受 SVG，使用 PNG。也可选择平台的 Letter（W）或 Default。
 
 ### Build description — ready to paste
 
