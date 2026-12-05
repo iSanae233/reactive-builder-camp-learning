@@ -1,0 +1,218 @@
+[
+  {
+    "chain": 1,
+    "symbol": "WETH",
+    "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "expected": 18,
+    "actual": 18,
+    "status": "verified"
+  },
+  {
+    "chain": 42161,
+    "symbol": "WETH",
+    "address": "0x82af49447d8a07e3bd95bd0d56f35241523fbab1",
+    "expected": 18,
+    "actual": 18,
+    "status": "verified"
+  },
+  {
+    "chain": 42161,
+    "symbol": "USDC",
+    "address": "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
+    "expected": 6,
+    "actual": 6,
+    "status": "verified"
+  },
+  {
+    "chain": 1,
+    "symbol": "WBTC",
+    "address": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+    "expected": 8,
+    "actual": 8,
+    "status": "verified"
+  },
+  {
+    "chain": 1,
+    "symbol": "DAI",
+    "address": "0x6b175474e89094c44da98b954eedeac495271d0f",
+    "expected": 18,
+    "actual": 18,
+    "status": "verified"
+  },
+  {
+    "chain": 1,
+    "symbol": "USDC",
+    "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "expected": 6,
+    "actual": 6,
+    "status": "verified"
+  },
+  {
+    "chain": 1,
+    "symbol": "USDT",
+    "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+    "expected": 6,
+    "actual": 6,
+    "status": "verified"
+  },
+  {
+    "chain": 43114,
+    "symbol": "WAVAX",
+    "address": "0xb31f66aa3c1e785363f0875a1b74e27b85fd66c7",
+    "expected": 18,
+    "actual": 18,
+    "status": "verified"
+  },
+  {
+    "chain": 10,
+    "symbol": "WETH",
+    "address": "0x4200000000000000000000000000000000000006",
+    "expected": 18,
+    "actual": 18,
+    "status": "verified"
+  },
+  {
+    "chain": 8453,
+    "symbol": "WETH",
+    "address": "0x4200000000000000000000000000000000000006",
+    "expected": 18,
+    "actual": 18,
+    "status": "verified"
+  },
+  {
+    "chain": 43114,
+    "symbol": "USDC",
+    "address": "0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e",
+    "expected": 6,
+    "actual": 6,
+    "status": "verified"
+  },
+  {
+    "chain": 10,
+    "symbol": "USDC",
+    "address": "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
+    "expected": 6,
+    "actual": 6,
+    "status": "verified"
+  },
+  {
+    "chain": 8453,
+    "symbol": "USDC",
+    "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "expected": 6,
+    "actual": 6,
+    "status": "verified"
+  },
+  {
+    "chain": 137,
+    "symbol": "USDC",
+    "address": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+    "expected": 6,
+    "actual": 6,
+    "status": "verified"
+  },
+  {
+    "chain": 43114,
+    "symbol": "USDT",
+    "address": "0x9702230a8ea53601f5cd2dc00fdbc13d4df4a8c7",
+    "expected": 6,
+    "actual": 6,
+    "status": "verified"
+  },
+  {
+    "chain": 56,
+    "symbol": "WBNB",
+    "address": "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c",
+    "expected": 18,
+    "actual": 18,
+    "status": "verified"
+  },
+  {
+    "chain": 11155111,
+    "symbol": "WETH",
+    "address": "0xfff9976782d46cc05630d1f6ebab18b2324d6b14",
+    "expected": 18,
+    "actual": 18,
+    "status": "verified"
+  },
+  {
+    "chain": 11155111,
+    "symbol": "USDC",
+    "address": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+    "expected": 6,
+    "actual": 6,
+    "status": "verified"
+  },
+  {
+    "chain": 11155111,
+    "symbol": "CAMP",
+    "address": "0x4d770c64d73fc6c9d2b3615b7bdc6e3d03e28759",
+    "expected": 18,
+    "actual": 18,
+    "status": "verified"
+  },
+  {
+    "chain": 421614,
+    "symbol": "WETH",
+    "address": "0x980b62da83eff3d4576c647993b0c1d7faf17c73",
+    "expected": 18,
+    "actual": 18,
+    "status": "verified"
+  },
+  {
+    "chain": 421614,
+    "symbol": "USDC",
+    "address": "0x75faf114eafb1bdbe2f0316df893fd58ce46aa4d",
+    "expected": 6,
+    "actual": 6,
+    "status": "verified"
+  },
+  {
+    "chain": 11155420,
+    "symbol": "WETH",
+    "address": "0x4200000000000000000000000000000000000006",
+    "expected": 18,
+    "actual": 18,
+    "status": "verified"
+  },
+  {
+    "chain": 11155420,
+    "symbol": "USDC",
+    "address": "0x5fd84259d66cd46123540766be93dfe6d43130d7",
+    "expected": 6,
+    "actual": 6,
+    "status": "verified"
+  },
+  {
+    "chain": 80002,
+    "symbol": "USDC",
+    "address": "0x41e94eb019c0762f9bfcf9fb1e58725bfb0e7582",
+    "expected": 6,
+    "actual": 6,
+    "status": "verified"
+  },
+  {
+    "chain": 43113,
+    "symbol": "USDC",
+    "address": "0x5425890298aed601595a70ab815c96711a31bc65",
+    "expected": 6,
+    "actual": 6,
+    "status": "verified"
+  },
+  {
+    "chain": 84532,
+    "symbol": "WETH",
+    "address": "0x4200000000000000000000000000000000000006",
+    "expected": 18,
+    "status": "verified",
+    "actual": 18
+  },
+  {
+    "chain": 84532,
+    "symbol": "USDC",
+    "address": "0x036cbd53842c5426634e7929541ec2318f3dcf7e",
+    "expected": 6,
+    "actual": 6,
+    "status": "verified"
+  }
+]

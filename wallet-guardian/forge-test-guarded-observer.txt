@@ -1,0 +1,78 @@
+Compiling 2 files with Solc 0.8.29
+Solc 0.8.29 finished in 155.79ms
+Compiler run successful!
+
+Ran 15 tests for test/Guardian.t.sol:GuardianTest
+[PASS] testDuplicateAndSameTransactionDifferentLog() (gas: 294621)
+[PASS] testEmptyVaultRecordsAlertThenOwnerRetries() (gas: 188425)
+[PASS] testEndToEndPayloadAndProtection() (gas: 396302)
+[PASS] testFalseReturningTransferRollsBackWithoutErasingAlert() (gas: 147734)
+[PASS] testGasLimitOwnerAndBounds() (gas: 263180)
+[PASS] testOwnerCanPauseProtectionBeforeCallback() (gas: 103424)
+[PASS] testOwnerCanRecoverOnlyToFixedSafe() (gas: 98523)
+[PASS] testProtectionBelowCapStillStopsAfterOneSuccess() (gas: 189527)
+[PASS] testQuotaUnsubscribesAndPauseIsOwnerOnly() (gas: 127884)
+[PASS] testRecoveryFailureRollsBackPauseAndTransfer() (gas: 110994)
+[PASS] testRejectsForgedReactAndCallbacks() (gas: 21631)
+[PASS] testSuccessfulProtectionCannotDrainNewFunds() (gas: 209205)
+[PASS] testTrustedAndSelfDoNotRequestCallbacksButConsumeQuota() (gas: 75322)
+[PASS] testUnrelatedAndMalformedLogsIgnored() (gas: 26765)
+[PASS] testZeroAmountDoesNotConsumeQuotaOrBlockLaterTransfer() (gas: 270148)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 5.63ms (1.79ms CPU time)
+
+Ran 6 tests for test/GuardedWalletRiskObserver.t.sol:GuardedWalletRiskObserverTest
+[PASS] testHighApprovalAppliesHoldWhileZeroApprovalDoesNot() (gas: 137567)
+[PASS] testHighObservationAutomaticallyHoldsSeparateVault() (gas: 96504)
+[PASS] testHoldPersistsAfterObservationPauseAndRestart() (gas: 95714)
+[PASS] testHoldRemainsIfSubscriptionCleanupTemporarilyUnavailable() (gas: 124356)
+[PASS] testNormalObservationLeavesVaultAvailable() (gas: 87538)
+[PASS] testSeparateOwnerAndLasnaOnlyDeployment() (gas: 76758)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 5.62ms (1.12ms CPU time)
+
+Ran 8 tests for test/ConfigurableWalletRiskObserver.t.sol:ConfigurableWalletRiskObserverTest
+[PASS] testApprovalPolicyUpdatesAndAutomaticUnsubscribe() (gas: 321149)
+[PASS] testEmptyListsReplaceOldLists() (gas: 47162)
+[PASS] testInvalidPolicyPreservesExistingRules() (gas: 57656)
+[PASS] testOnlyOwnerCanChangePolicy() (gas: 12795)
+[PASS] testOwnerMayReviseActiveRulesWithoutChangingQuotaOrSubscription() (gas: 398298)
+[PASS] testPolicyBoundedListsAndZeroAddresses() (gas: 39184)
+[PASS] testStandardERC20SubscriptionFilters() (gas: 104808)
+[PASS] testZeroTransfersDoNotConsumeQuotaAndPauseStopsObservation() (gas: 112172)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 5.69ms (1.64ms CPU time)
+
+Ran 9 tests for test/ApprovalRiskObserver.t.sol:ApprovalRiskObserverTest
+[PASS] testDuplicateObservationCountsOnce() (gas: 71265)
+[PASS] testExpectedReviewHighAndZeroAllowance() (gas: 248004)
+[PASS] testMalformedObservationPreservesQuota() (gas: 15377)
+[PASS] testNonSystemCannotRecordAnApproval() (gas: 17639)
+[PASS] testObservationIncludesSourceReference() (gas: 69247)
+[PASS] testPauseStopsObservations() (gas: 43604)
+[PASS] testUnlimitedApprovalIsHighRisk() (gas: 69486)
+[PASS] testUnrelatedWalletIgnored() (gas: 18054)
+[PASS] testWrongChainAndTokenAreIgnored() (gas: 20614)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 5.55ms (1.92ms CPU time)
+
+Ran 8 tests for test/WalletRiskObserver.t.sol:WalletRiskObserverTest
+[PASS] testApprovalClassifications() (gas: 287569)
+[PASS] testOwnerAndSystemAuthorization() (gas: 133143)
+[PASS] testPauseAndRestartKeepsPriorEventIdentity() (gas: 242018)
+[PASS] testRejectsZeroAndExcessiveQuota() (gas: 16973)
+[PASS] testStrictSpenderPolicy() (gas: 1131300)
+[PASS] testTransferThresholdClassificationsAndEvidence() (gas: 241333)
+[PASS] testUnrelatedAndMalformedLogsPreserveQuota() (gas: 138574)
+[PASS] testZeroTransfersAndDuplicatesPreserveQuota() (gas: 196624)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 5.65ms (1.34ms CPU time)
+
+╭------------------------------------+--------+--------+---------╮
+| Test Suite                         | Passed | Failed | Skipped |
++================================================================+
+| ApprovalRiskObserverTest           | 9      | 0      | 0       |
+|------------------------------------+--------+--------+---------|
+| ConfigurableWalletRiskObserverTest | 8      | 0      | 0       |
+|------------------------------------+--------+--------+---------|
+| GuardedWalletRiskObserverTest      | 6      | 0      | 0       |
+|------------------------------------+--------+--------+---------|
+| GuardianTest                       | 15     | 0      | 0       |
+|------------------------------------+--------+--------+---------|
+| WalletRiskObserverTest             | 8      | 0      | 0       |
+╰------------------------------------+--------+--------+---------╯

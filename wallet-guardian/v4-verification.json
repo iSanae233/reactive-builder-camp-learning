@@ -1,0 +1,104 @@
+{
+  "status": "verified",
+  "date": "2026-12-05",
+  "network": "Sepolia source; Reactive Lasna observation",
+  "observer": "0x3A19D1bF53038f0076E6bbdfeb0B04d5e9A4b3B4",
+  "deploymentTransaction": "0x4efd766cb180e087c64f3cdb6fd2581fc5c872293d8f27592affb9562c43572e",
+  "deploymentBlock": 9990602,
+  "deploymentReceiptStatus": 1,
+  "sourceChainId": 11155111,
+  "reactiveChainId": 5318007,
+  "token": "0x4D770C64d73Fc6c9D2B3615B7bDc6E3D03E28759",
+  "watched": "0x6b0c7846751c79f4a921e7b619eeb4f058714c1f",
+  "trustedSpender": "0xd80f0034f24e714fe24498def21e93af5127d4b0",
+  "allowanceLimitRaw": "1000000000000000000",
+  "initialDepositWei": "150000000000000000",
+  "subscriptionTransaction": "0x4811b70ef3127507d4a0a326b123bb0ff7eaf82c25d39c92d6b23cb2cd02e6e5",
+  "subscriptionBlock": 9990710,
+  "subscriptionReceiptStatus": 1,
+  "initialObservationLimit": 5,
+  "observations": [
+    {
+      "risk": "Expected",
+      "amountRaw": "500000000000000000",
+      "spender": "0xd80f0034f24e714fe24498def21e93af5127d4b0",
+      "sourceTransaction": "0x7dfb21755c2b23b4441233d0e8a4ff9de5d0c3bd13b271791413e149dfca5a32",
+      "sourceBlock": 12274169,
+      "sourceLogIndex": 192,
+      "sourceReceiptStatus": 1,
+      "reactiveTransaction": "0xbd8b314e1e98c2adb3e6deb28bccf9cf97753a832e624be64329ba31bf1f2330",
+      "reactiveBlock": 9990772
+    },
+    {
+      "risk": "Review",
+      "amountRaw": "500000000000000000",
+      "spender": "0x6b0c7846751c79f4a921e7b619eeb4f058714c1f",
+      "sourceTransaction": "0x30176f7e5c440e37b7d72862b11c201cba878a3efd185b4770b4e04d99fcdd12",
+      "sourceBlock": 12274173,
+      "sourceLogIndex": 213,
+      "sourceReceiptStatus": 1,
+      "reactiveTransaction": "0x699c57c32841fa82d7bef7218de115e912883fe3adacdb2ef0bf7a98f89be188",
+      "reactiveBlock": 9990827
+    },
+    {
+      "risk": "High",
+      "amountRaw": "2000000000000000000",
+      "spender": "0xd80f0034f24e714fe24498def21e93af5127d4b0",
+      "sourceTransaction": "0x635901cbd3e23073715ba55941612d2c2767ec983b34a85ad9065bc6e928af12",
+      "sourceBlock": 12274177,
+      "sourceLogIndex": 304,
+      "sourceReceiptStatus": 1,
+      "reactiveTransaction": "0x1b948963d253db695cdc553842df046914a1678a636ffdfdafe9802e36933f17",
+      "reactiveBlock": 9990870
+    },
+    {
+      "risk": "ZeroAllowance",
+      "amountRaw": "0",
+      "spender": "0xd80f0034f24e714fe24498def21e93af5127d4b0",
+      "sourceTransaction": "0xa6b91cc7470e02ec2548174c5a39bdbd99fa5aa1d70ffafa1b2f62f5c426cea1",
+      "sourceBlock": 12274181,
+      "sourceLogIndex": 230,
+      "sourceReceiptStatus": 1,
+      "reactiveTransaction": "0x00629d0f7aa91f76df8cc57555bb72c3a8d687e8d6a81f7b858f4d64ca00ebff",
+      "reactiveBlock": 9990914
+    },
+    {
+      "risk": "ZeroAllowance",
+      "amountRaw": "0",
+      "spender": "0x6b0c7846751c79f4a921e7b619eeb4f058714c1f",
+      "sourceTransaction": "0x67c6121f5e83e7e88a34def77069f215a12794f044ee455b0d6af86a885906d5",
+      "sourceBlock": 12274184,
+      "sourceLogIndex": 328,
+      "sourceReceiptStatus": 1,
+      "reactiveTransaction": "0x9fbf399af12f7f7b5841fadb946870ef8e98a22ea9860a2b0f93a83294114dbe",
+      "reactiveBlock": 9990946
+    }
+  ],
+  "finalState": {
+    "remaining": 0,
+    "counts": {
+      "ZeroAllowance": 2,
+      "Expected": 1,
+      "Review": 1,
+      "High": 1
+    },
+    "trustedAllowanceRaw": "0",
+    "selfAllowanceRaw": "0",
+    "monitoredTokenBalanceBeforeRaw": "999967000000000000000000",
+    "monitoredTokenBalanceAfterRaw": "999967000000000000000000",
+    "reactiveBalanceWei": "69155800000000000",
+    "reactiveDebtWei": "0",
+    "balanceDecreaseWei": "80844200000000000",
+    "lastReactiveReceiptStatus": 1,
+    "systemUnsubscribeLogTopic0": "0x15fca4b8348be4e206988055f4ba52d98f0ba260e633cf0968042fcfb004a944",
+    "systemUnsubscribeTransaction": "0x9fbf399af12f7f7b5841fadb946870ef8e98a22ea9860a2b0f93a83294114dbe"
+  },
+  "accountStateReadOnly": {
+    "chainId": 11155111,
+    "wallet": "0x6b0c7846751c79f4a921e7b619eeb4f058714c1f",
+    "blockNumber": 12274193,
+    "accountCode": "0x",
+    "interpretation": "No account code in this snapshot; this is not evidence of every EIP-7702 authorization or historical state."
+  },
+  "note": "All five source receipts succeeded; five emitted Lasna observations matched each source transaction hash and log index. Two bounded allowances were cleared, token balance was unchanged, and subscription quota was exhausted. No asset transfer or new delegation was performed."
+}

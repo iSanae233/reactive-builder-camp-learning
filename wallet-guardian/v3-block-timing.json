@@ -1,0 +1,39 @@
+{
+  "verifiedOn": "2026-12-05",
+  "scope": "Historical V3 testnet transactions; differences of chain-reported block timestamps, not wall-clock or performance guarantee. Original successful receipt verification is in deployment-v3.json.",
+  "stages": [
+    {
+      "stage": "source",
+      "txHash": "0xb5768ec213ddfb9cbd1cd57400f8f914de13147b9ac7a3b0358d696ee7e3e5fd",
+      "blockNumber": 12257506,
+      "blockHash": "0xc76bc9e84ed709517f625514514d278200942383e7389a2b344ec3f1d0c0c4ec",
+      "receiptVerified": true,
+      "transactionListedInBlock": true,
+      "unixSeconds": 1796225232,
+      "utc": "2026-12-02T15:27:12+00:00"
+    },
+    {
+      "stage": "react",
+      "txHash": "0xc340bb13666886f5d687e1e45ec6f2e85e14304893a7cd3e3da8485c3bc3612c",
+      "blockNumber": 9784337,
+      "blockHash": "0xb86b6f9de834d1aabedde2fc84fa4e937f1f1b686656c43a2fbc1e67eb975783",
+      "receiptVerified": true,
+      "transactionListedInBlock": true,
+      "unixSeconds": 1796225233,
+      "utc": "2026-12-02T15:27:13+00:00"
+    },
+    {
+      "stage": "callback",
+      "txHash": "0x6e79d5abe9602e10ee50d4350ad118eda99875517dc9e6cd3467b97bdffadd6f",
+      "blockNumber": 12257507,
+      "blockHash": "0x4313de5e8d05dbeb4773b0f2461fb1c17b64e1af79d49152036cbb47d77edf94",
+      "receiptVerified": false,
+      "transactionListedInBlock": true,
+      "unixSeconds": 1796225244,
+      "utc": "2026-12-02T15:27:24+00:00"
+    }
+  ],
+  "sourceToReactSeconds": 1,
+  "reactToCallbackSeconds": 11,
+  "sourceToCallbackSeconds": 12
+}

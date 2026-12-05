@@ -1,0 +1,12 @@
+Observer 0x0d3187 · block 9998825 · 2 recent decisions · stopped
+Dry-run: 2 message(s); no Telegram API calls and no saved cursor.
+
+Wallet Guardian · observer status
+0x0d3187…ff74 · Observer is inactive or its observation quota is exhausted.
+https://lasna.reactscan.net/address/0x0d3187b79f3509e242f552541b58913cc99aff74
+
+Wallet Guardian · confirmed high-risk observations
+0x0d3187…ff74 · 1 event(s)
+Transfer · High · Transfer above limit · revision 2
+Source: https://sepolia.etherscan.io/tx/0xfff18be66dc9941af227801c1ea69d305cdabaa7c4a4de52857d338fd60ddcdc
+Reactive: https://lasna.reactscan.net/tx/0xcd16dad425b2189e22087c3f4c986301f4589eb5d4f574c3ec9e24f1c5863587

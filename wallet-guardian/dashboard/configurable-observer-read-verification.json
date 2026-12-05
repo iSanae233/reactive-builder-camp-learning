@@ -1,0 +1,27 @@
+{
+  "status": "live-final-reader-and-local-cache-round-trip-verified",
+  "block": "9997921",
+  "observer": "0x0d3187b79f3509e242f552541b58913cc99aff74",
+  "version": "v2",
+  "revision": "2",
+  "active": false,
+  "remaining": "0",
+  "balanceWei": "113833200000000000",
+  "debtWei": "0",
+  "confirmedThrough": "9997909",
+  "events": [
+    {
+      "revision": "2",
+      "risk": "High",
+      "sourceTx": "0xfff18be66dc9941af227801c1ea69d305cdabaa7c4a4de52857d338fd60ddcdc",
+      "reactiveTx": "0xcd16dad425b2189e22087c3f4c986301f4589eb5d4f574c3ec9e24f1c5863587"
+    },
+    {
+      "revision": "1",
+      "risk": "Info",
+      "sourceTx": "0x9da3558e74d9b33f16fa7681f9f4cd554c3def8041524aac74ce34e4146d59f6",
+      "reactiveTx": "0x95278b853b94be87d34e253ee8f5ddb010105aee43138133311db02dd4f56a09"
+    }
+  ],
+  "localReviewRoundTrip": "follow-up"
+}

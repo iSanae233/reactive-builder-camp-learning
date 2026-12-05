@@ -1,0 +1,16 @@
+Recovery dry-run: 4 messages; no Telegram requests.
+
+Wallet Guardian · recovery
+Risk rule matched. This does not prove funds moved.
+https://lasna.reactscan.net/tx/0xd0c51fbae4a30f798862def96ccbe5da960253b22415dee9059961b06680616f
+
+Wallet Guardian · recovery
+Callback requested. Await a recovery result.
+https://lasna.reactscan.net/tx/0xd0c51fbae4a30f798862def96ccbe5da960253b22415dee9059961b06680616f
+
+Wallet Guardian · recovery
+Recovered 5 configured tokens to fixed Cold Wallet 0xd80f0034f24e714fe24498def21e93af5127d4b0. This one-shot protection is complete.
+https://sepolia.etherscan.io/tx/0xbf2ee00dada7db1ee203b9dde7f721f78b7818dd61eba03d0ae1dfbde05638bb
+
+Wallet Guardian · recovery
+Recovery completed; no further recovery is possible with this instance.

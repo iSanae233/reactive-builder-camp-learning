@@ -1,0 +1,32 @@
+{
+  "status": "live-read-only-pricing-and-budget-verified",
+  "observer": "0x0d3187b79f3509e242f552541b58913cc99aff74",
+  "observerSnapshot": {
+    "head": "9998828",
+    "active": false,
+    "remaining": "0",
+    "balance": "113833200000000000",
+    "reserves": "0",
+    "debt": "0"
+  },
+  "quote": {
+    "block": "9998828",
+    "baseFeeWei": "100000000000",
+    "suggestedGasPriceWei": "112000000000",
+    "priceWei": "112000000000",
+    "coefficientPer1000": "1000",
+    "extraGas": "100000",
+    "maxChargeGas": "50000"
+  },
+  "budget": {
+    "feeWei": "28000000000000000",
+    "visibleFundsWei": "113833200000000000",
+    "estimatedExecutions": "4",
+    "estimatedQuotaCoverage": "0",
+    "estimatedQuotaShortfallWei": "0",
+    "debtBlocked": false,
+    "assumedGas": 150000,
+    "quoteBlock": "9998828"
+  },
+  "note": "Scenario gas, not an execution-fee receipt or future guarantee."
+}

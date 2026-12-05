@@ -14,5 +14,6 @@
 
 - `notes/`：学习和实践记录。
 - `evidence/`：版本输出与任务证明截图。
+- [Wallet Guardian V7](wallet-guardian/README.md)：基于 Reactive Omni 的个人钱包异常转账与授权风险告警、有限授权自动恢复和独立通知；包含真实 5 CAMP 恢复证据及本地验证的 V2 双预算引擎。
 
 仅使用测试钱包和测试网。仓库不保存私钥、助记词、钱包备份或包含凭据的环境配置。

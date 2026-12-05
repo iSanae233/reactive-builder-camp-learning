@@ -1,0 +1,23 @@
+Compiling 1 files with Solc 0.8.29
+Solc 0.8.29 finished in 683.41ms
+Compiler run successful!
+
+Ran 6 tests for test/AllowanceGuardianBudget.t.sol:AllowanceGuardianBudgetTest
+[PASS] testNormalEventsPreserveRiskBudgetButSpendTotalBudget() (gas: 557606)
+[PASS] testOwnerAndBudgetBounds() (gas: 41349)
+[PASS] testRiskLimitCleanupFailureDoesNotUndoCallback() (gas: 697226)
+[PASS] testTotalCeilingStopsEvenWithoutRisk() (gas: 167078)
+[FAIL: zero deliveries bypassed ceiling] testZeroDeliveryCeilingStopsAndCleansSubscriptions() (gas: 34211)
+[FAIL: zero delivery must consume only total budget] testZeroEventsSpendTotalBudgetWhileDuplicatesAndRiskQuotaArePreserved() (gas: 24152)
+Suite result: FAILED. 4 passed; 2 failed; 0 skipped; finished in 9.85ms (4.87ms CPU time)
+
+Ran 1 test suite in 17.56ms (9.85ms CPU time): 4 tests passed, 2 failed, 0 skipped (6 total tests)
+
+Failing tests:
+Encountered 2 failing tests in test/AllowanceGuardianBudget.t.sol:AllowanceGuardianBudgetTest
+[FAIL: zero deliveries bypassed ceiling] testZeroDeliveryCeilingStopsAndCleansSubscriptions() (gas: 34211)
+[FAIL: zero delivery must consume only total budget] testZeroEventsSpendTotalBudgetWhileDuplicatesAndRiskQuotaArePreserved() (gas: 24152)
+
+Encountered a total of 2 failing tests, 4 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 2 failed tests

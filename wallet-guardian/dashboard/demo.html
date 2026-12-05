@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Wallet Guardian — Buildathon Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-workspace="demo">
+  <a href="#main-content" class="skip-link">Skip to risk desk</a>
+  <header class="topbar">
+    <div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34" fill="none"><path d="M20 4 34 10v11c0 8-6 13-14 16C12 34 6 29 6 21V10l14-6Z" stroke="currentColor" stroke-width="2"/><path d="m12 20 5 5 11-11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Wallet Guardian</strong><small>Reactive Omni Buildathon / V7 Demo</small></div></div>
+    <div class="mode"><span class="dot"></span> <span id="mode-label">Buildathon Demo</span> <span class="divider"></span><span class="no-signing">No signing required</span></div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <nav class="workspace-nav" aria-label="Personal workspace">
+        <p class="section-label">Workspace</p>
+        <a href="#overview" data-workspace-link="overview" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Overview</span></a>
+        <a href="#wallets" data-workspace-link="wallets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7H5a2 2 0 0 1 0-4h13v4M3 5v14a2 2 0 0 0 2 2h15V7"/><path d="M21 11h-6a2 2 0 0 0 0 4h6z"/></svg><span>Wallets</span></a>
+        <a href="#activity" data-workspace-link="activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span>Activity</span></a>
+        <a href="#permissions" data-workspace-link="permissions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><span>Permissions</span></a>
+        <a href="#protection" data-workspace-link="protection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-3 8-8 10-5-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/></svg><span>Protection</span></a>
+        <a href="#alerts" data-workspace-link="alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 6-3 7-3 9h18c0-2-3-3-3-9m-8 12h4"/></svg><span>Alerts</span></a>
+        <a href="#settings" data-workspace-link="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m12 2 1.5 3.2 3.5.7 3-1.4 1.5 2.6-2 2.8v4.2l2 2.8-1.5 2.6-3-1.4-3.5.7L12 22l-1.5-3.2-3.5-.7-3 1.4-1.5-2.6 2-2.8V9.9l-2-2.8L4 4.5l3 1.4 3.5-.7z"/></svg><span>Settings</span></a>
+      </nav>
+      <div class="profile-section"><p class="section-label">Sample wallet profiles</p><nav id="profiles" aria-label="Sample wallet profiles"></nav><span class="demo-profile-caption">2 synthetic wallets · no personal data</span></div>
+      <div class="side-note"><strong>Independent observation</strong><p id="sidebar-note">Synthetic observations and recovery replays are separate from recorded testnet evidence. Demo never connects or signs.</p></div>
+    </aside>
+    <main id="main-content" tabindex="-1">
+      <p class="workspace-status">Buildathon demonstration · Synthetic records and verified historical evidence stay separate</p>
+      <header class="page-heading"><div class="page-heading-copy"><p class="page-location">Buildathon demo <span aria-hidden="true">/</span> <span id="page-location">Overview</span></p><h1 id="desk-title" tabindex="-1">Overview</h1><p id="desk-subtitle">Explore the testnet evidence and wallet risk workflow.</p></div><div class="workspace-context"><span class="context-dot"></span><div><strong>Demo · Track 2</strong><small id="workspace-context-scope">All wallets</small></div><button id="replay" type="button" class="secondary replay">Reset demo</button></div></header>
+      <div data-view="overview">
+        <section class="overview-feature">
+          <div><span class="feature-kicker">Wallet Guardian</span><h2 id="overview-headline">From a risk event to a safer wallet.</h2><p id="overview-description">A real Sepolia approval triggered Reactive on Lasna and recovered 5 CAMP to a fixed Cold Wallet. Explore the receipts, then try a separate synthetic replay.</p><div class="feature-actions"><a class="primary" href="#protection">Explore testnet proof</a><a class="feature-link" href="#alerts">Review sample alerts →</a></div></div>
+          <div class="overview-flow" aria-label="Monitoring flow"><div><span class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span><strong>On-chain activity</strong><small>Transfers and permissions</small></span></div><div><span class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-3 8-8 10-5-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/></svg></span><span><strong>Policy decision</strong><small>Verified on Lasna</small></span></div><div><span class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 6-3 7-3 9h18c0-2-3-3-3-9m-8 12h4"/></svg></span><span><strong>Recover to a fixed Cold Wallet</strong><small>Explicit prior permission; bounded Guardian callback</small></span></div></div>
+        </section>
+      <div class="stats" id="stats" aria-label="Synthetic observation summary" aria-live="polite"></div>
+        <div class="quick-actions" aria-label="Common actions">
+          <a href="#activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span><strong>Recent activity</strong><small>Explore synthetic chain records</small></span><span aria-hidden="true">→</span></a>
+          <a href="#permissions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><span><strong>Permissions</strong><small>Review sample approval risks</small></span><span aria-hidden="true">→</span></a>
+          <a href="#alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 6-3 7-3 9h18c0-2-3-3-3-9m-8 12h4"/></svg><span><strong>Risk alerts</strong><small>Explore risk signals and dry-run</small></span><span aria-hidden="true">→</span></a>
+        </div>
+      <section class="demo-evidence-index"><div><span class="tag verified">Real recovery · Sepolia → Lasna → Sepolia</span><h2>5 CAMP moved to the configured Cold Wallet</h2><p>Inspect the source event, Reactive decision and successful Guardian callback. Earlier observer and vault experiments remain below as historical evidence.</p></div><a class="secondary" href="#protection">Open protection evidence</a></section>
+      </div>
+      <div data-view="wallets" hidden>
+        <section class="workspace-notice"><strong>Sample wallets only</strong><p>The hot wallet has a synthetic monitoring policy. The cold wallet is an illustrated recovery destination; earlier synthetic account-state observations remain available for review. Neither entry connects a wallet or accesses live account data.</p></section>
+        <section class="risk-management wallet-directory" aria-label="Demo wallets"><div class="section-head"><div><h2>Wallet profiles</h2><p>Hot wallet monitoring and cold-wallet recovery reference.</p></div><span class="tag">Synthetic</span></div><div id="demo-wallet-list"></div></section>
+      </div>
+      <div data-view="activity" hidden>
+        <section class="workspace-notice"><strong>Sample chain activity</strong><p>Replay 13 deterministic transfer, approval and account-delegation observations. They are not live chain transactions or real current permissions.</p></section>
+      </div>
+      <div data-view="permissions" hidden>
+        <section class="risk-management"><div class="section-head"><div><h2>Sample permission risks</h2><p>Observe how configured rules classify approvals and delegation state.</p></div><span class="tag">Synthetic</span></div><div class="demo-permission-cards" id="demo-permission-cards"></div><p class="approval-note">These examples are risk signals for review. No permissions are granted, revoked or queried on a live wallet.</p></section>
+      <section id="v4-evidence" class="audit" aria-label="V4 testnet evidence"><div class="section-head"><div><h2>Approval observer evidence</h2><p>Actual Sepolia → Lasna observations, separate from the simulated review queue.</p></div><span class="tag verified" id="approval-status">Loading evidence</span></div><div id="approval-evidence" class="approval-evidence"></div></section>
+      </div>
+      <div data-view="protection" hidden>
+        <section class="risk-management recovery-desk demo-recovery-preview">
+          <header class="recovery-header"><div><h2>A recovery route you choose.</h2><p>Set a fixed Cold Wallet and finite permission. Reactive evaluates Transfer and Approval signals, then requests bounded recovery from the Hot Wallet.</p></div><span class="recovery-network-label">Demo · local prototype</span></header>
+          <div class="recovery-route"><div><span class="recovery-route-icon" aria-hidden="true">↗</span><div><strong>Hot Wallet</strong><small>Standard ERC-20 events</small></div></div><span aria-hidden="true">→</span><div><span class="recovery-route-icon" aria-hidden="true">⌁</span><div><strong>Reactive</strong><small>Rules and authenticated callback</small></div></div><span aria-hidden="true">→</span><div><span class="recovery-route-icon" aria-hidden="true">◇</span><div><strong>Cold Wallet</strong><small>Fixed recovery destination</small></div></div></div>
+          <section class="demo-recovery-real" aria-label="New approved recovery deployment"><div class="recovery-subhead"><div><h3>This testnet run</h3><p>Actual preparation and receipts are shown separately from the replay.</p></div><button type="button" class="secondary" id="demo-recovery-record-refresh">Refresh saved record</button></div><div id="demo-recovery-testnet-record" aria-live="polite"></div></section>
+          <div class="demo-recovery-controls"><div><h3>Explore the protection lifecycle</h3><p>Choose a standalone replay with 12 DEMO tokens and a 5 DEMO cap. Activity samples and the saved testnet run are separate; no wallet is connected.</p></div><div id="demo-recovery-scenarios" class="demo-recovery-scenarios" role="group" aria-label="Synthetic recovery scenarios"></div></div>
+          <div id="demo-recovery-health" class="recovery-health" aria-live="polite"></div>
+          <div id="demo-recovery-timeline" class="demo-recovery-timeline" aria-label="Synthetic source to recovery sequence"></div>
+          <details class="recovery-disclosure"><summary>Six explicit setup actions <small>The Personal page checks each actual transaction receipt</small></summary><ol id="demo-recovery-setup" class="demo-setup-sequence"></ol></details>
+          <p class="recovery-boundary">The replay uses synthetic data. The saved testnet record separately states which new deployment steps are verified. This Demo never connects a wallet or signs. The verified on-chain evidence below belongs to earlier versions. Native ETH and EIP-7702 state remain observation-only.</p>
+        </section>
+
+        <section class="workspace-notice"><strong>Reactive on-chain verification</strong><p>The panels below contain historical testnet evidence. Demo does not start, update or fund subscriptions.</p></section>
+      <section class="audit demo-feature" aria-label="Configurable observer testnet evidence"><div class="section-head"><div><h2>One event. Two policy decisions.</h2><p>Same 1 CAMP amount, same destination — different on-chain decisions after a rule update. Historical verified evidence.</p></div><span class="tag" id="configurable-proof-status">Loading evidence</span></div><div id="configurable-proof" class="approval-evidence"></div></section>
+      <section class="audit" aria-label="V7 observer testnet evidence"><div class="section-head"><div><h2>Unified Reactive risk observer</h2><p>One Lasna observer processes both ERC-20 Transfer and Approval. Historical verified testnet receipts, not simulated alerts.</p></div><span class="tag verified" id="observer-proof-status">Loading evidence</span></div><div id="observer-proof" class="approval-evidence"></div></section>
+
+      <section id="v3-evidence" class="evidence" aria-label="Verified testnet workflow">
+        <div><span class="tag verified"><span aria-hidden="true">✓</span> V3 verified on testnet</span><h2>10 CAMP protected</h2><p>Historical transaction evidence from the isolated test vault.</p></div>
+        <div class="chain" id="chain-links"><span>Sepolia</span><span aria-hidden="true">→</span><span>Lasna</span><span aria-hidden="true">→</span><span>Sepolia</span></div>
+      </section>
+              <section class="risk-management demo-guard-preview">
+          <div class="section-head"><div><h2>Reactive state change · laboratory</h2><p>Optional isolated vault experiment, not the product default</p></div><span class="tag">Local prototype · not live deployed</span></div>
+          <div class="demo-guard-flow"><div><span>Source</span><strong>ERC-20 Transfer / Approval</strong><small>Sepolia event subscription</small></div><div><span>Reactive</span><strong>Policy revision and High decision</strong><small>Automatic test vault hold</small></div><div><span>Review</span><strong>Hold evidence and owner release</strong><small>Each owner action requires confirmation</small></div></div>
+          <p class="approval-note">Local contract tests and simulated wallet/RPC UI demonstrate this workflow. Only separately funded Lasna test vault assets can be held; hot wallet balances are not automatically transferred or frozen.</p>
+        </section>
+</div>
+      <div data-view="alerts" hidden>
+        <section class="workspace-notice"><strong>Risk review · synthetic</strong><p>Review the sample decision, acknowledge it or flag for follow-up. The filter initially shows observations needing attention.</p></section>
+      </div>
+      <div data-view="activity alerts" hidden>
+      <nav id="observations" class="observation-tabs" aria-label="Observation type">
+        <button type="button" data-kind="all" aria-pressed="true">All observations</button>
+        <button type="button" data-kind="transfer" aria-pressed="false">Transfers</button>
+        <button type="button" data-kind="approval" aria-pressed="false">Contract approvals</button>
+      <button type="button" data-kind="delegation" aria-pressed="false">Account delegation</button></nav>
+      <div class="workbench">
+        <section class="events" aria-label="Risk observations">
+          <div class="section-head"><div><h2 id="observation-heading">Observation inbox</h2><p id="scope-label">All wallets · synthetic observations</p></div><label class="filter">Risk <span class="select-shell"><select id="risk-filter"><option value="all">All</option><option value="attention">Needs attention</option><option value="high">High</option><option value="review">Review</option><option value="unknown">Unavailable</option><option value="info">Info</option></select></span></label></div>
+          <div id="events" class="event-list"></div>
+        </section>
+        <section class="detail" aria-label="Observation details" id="detail" aria-live="polite"></section>
+      </div>
+      </div>
+      <div data-view="alerts" hidden>
+      <section class="audit"><div class="section-head"><div><h2>Personal review activity</h2><p id="audit-description">Local simulated review history · resets when the page reloads</p></div><span class="tag">No wallet access</span></div><div id="audit-list"></div></section>
+      </div>
+      <div data-view="protection alerts" hidden>
+      <section class="audit demo-operations" aria-label="Operational verification"><div class="section-head"><div><h2>Keeping the observer online</h2><p>Fee planning and independent notification evidence, separate from the synthetic risk queue.</p></div><span id="operations-proof-status" class="tag">Loading evidence</span></div><div id="operations-proof" class="approval-evidence"></div></section>
+      </div>
+      <div data-view="settings" hidden>
+        <section class="risk-management route-empty"><h2>Demo environment</h2><p>This presentation uses fixed synthetic profiles and historical Sepolia / Lasna evidence. No personal browser data, live monitoring settings, wallet signing or credentials are used.</p><p>Use Reset demo in the page header to restore all sample review decisions. Reloading also resets this session.</p></section>
+      </div>
+    </main>
+  </div>
+  <footer>Wallet Guardian v7 · V3/V4/V7 historical testnet evidence · selected branches verified</footer>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

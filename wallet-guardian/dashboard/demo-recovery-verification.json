@@ -1,0 +1,17 @@
+{
+  "mode": "isolated browser; synthetic replay and separately verified real recovery",
+  "scenarios": 7,
+  "checks": [
+    "request differs from result",
+    "bounded 5 token recovery with 7 left",
+    "revocation expiry RPC and replacement states",
+    "global replay reset",
+    "Personal storage unchanged",
+    "no wallet calls",
+    "localhost resources only",
+    "390px without horizontal overflow",
+    "verified recovery and cleanup shown before synthetic replay"
+  ],
+  "pageErrors": [],
+  "realTransactionsSent": false
+}

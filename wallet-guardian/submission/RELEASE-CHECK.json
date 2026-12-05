@@ -1,0 +1,22 @@
+{
+  "validation": "fresh isolated archive of staged project, dependency cloned from official repository at pinned revision",
+  "testedStagedTree": "7960b78f1877d1a1c4ae7b5f02b50e99780abfed",
+  "sourceContentSha256": "4b4be3ed9e468f97d8ef7310a32b8d93b386e73cbeb4f5c999f0f991cbdb2a83",
+  "sourceFiles": 81,
+  "reactiveLibraryCommit": "3ade0dcf1d27e67e5783ef807e73a1b9e0c0cce8",
+  "solc": "0.8.29",
+  "foundryTests": {
+    "passed": 64,
+    "failed": 0,
+    "skipped": 0
+  },
+  "nodeTests": {
+    "passed": 133,
+    "failed": 0,
+    "skipped": 0
+  },
+  "localMarkdownTargetsMissing": 0,
+  "realTransactionsSentDuringReleaseCheck": false,
+  "v1RealRecovery": "5 CAMP; separately recorded on-chain evidence",
+  "v2Deployment": "not deployed; local tests and isolated browser only"
+}

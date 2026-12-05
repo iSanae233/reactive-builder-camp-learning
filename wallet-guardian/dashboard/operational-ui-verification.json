@@ -1,0 +1,27 @@
+{
+  "status": "browser-export-and-live-fee-verified",
+  "mode": "isolated development origin",
+  "feeQuoteBlock": "9998911",
+  "assumedGas": 150000,
+  "estimatedFeeWei": "28000000000000000",
+  "estimatedFiveExecutionBudgetWei": "140000000000000000",
+  "observerStopped": true,
+  "ownerPlan": {
+    "method": "start(uint256)",
+    "quota": 3,
+    "target": "0x0d3187b79f3509e242f552541b58913cc99aff74",
+    "valueWei": "0"
+  },
+  "telegramConfig": {
+    "observerCount": 1,
+    "secretFree": true,
+    "notifyExisting": false
+  },
+  "actualSigningOrTelegramDelivery": false,
+  "visualReview": {
+    "demoDesktop": "Verified two policy revisions, transaction links, fee scenario and Telegram dry-run panel rendered",
+    "personalDesktop": "Verified sidebar navigation, observer budget and notification setup",
+    "personalMobile390x844": "Telegram setup steps and form reflow to single column",
+    "rpcTimeoutState": "Observer unavailable displayed distinctly; historical records retained"
+  }
+}

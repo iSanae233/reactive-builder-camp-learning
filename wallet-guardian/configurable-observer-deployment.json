@@ -1,0 +1,210 @@
+{
+  "status": "dynamic-policy-and-quota-verified",
+  "chainId": 5318007,
+  "observer": "0x0d3187b79f3509e242f552541b58913cc99aff74",
+  "deploymentTransaction": "0xf497dcc275edef04a8a58a15846ada7edad2cd81781287fb9b8053c4a5504dcd",
+  "deploymentReceiptStatus": "0x1",
+  "deploymentBlock": 9997055,
+  "gasUsed": "0x188971",
+  "effectiveGasPrice": "0x174876e801",
+  "initialPolicy": {
+    "chainId": 11155111,
+    "assetKind": "erc20",
+    "address": "0x6b0c7846751c79f4a921e7b619eeb4f058714c1f",
+    "token": "0x4d770c64d73fc6c9d2b3615b7bdc6e3d03e28759",
+    "transferLimit": "1000000000000000000",
+    "allowanceLimit": "1000000000000000000",
+    "unfamiliarSpenderHigh": true,
+    "trustedRecipients": [
+      "0xd80f0034f24e714fe24498def21e93af5127d4b0"
+    ],
+    "trustedSpenders": []
+  },
+  "initialSnapshot": {
+    "observer": "0x0d3187b79f3509e242f552541b58913cc99aff74",
+    "owner": "0x6b0c7846751c79f4a921e7b619eeb4f058714c1f",
+    "version": "v2",
+    "revision": "1",
+    "head": "9997075",
+    "from": "9992980",
+    "active": false,
+    "remaining": "0",
+    "balance": "150000000000000000",
+    "debt": "0",
+    "reserves": "0",
+    "events": []
+  },
+  "startTransaction": "0xa2e8f804ca49bd6172de675f5454e2f28cfe6161236f530569bbaf8d9c98a238",
+  "startReceiptStatus": "0x1",
+  "startBlock": 9997114,
+  "startQuota": 2,
+  "subscriptionLogs": 2,
+  "firstSourceTransaction": "0x9da3558e74d9b33f16fa7681f9f4cd554c3def8041524aac74ce34e4146d59f6",
+  "firstSourceReceiptStatus": "0x1",
+  "firstSourceBlock": 12274676,
+  "firstReactiveReceiptStatus": "0x1",
+  "firstObservation": {
+    "id": "0x3f0faad450a71357518487ab9954ba0e31ede5d097967379970bc3da703afa89",
+    "kind": "Transfer",
+    "risk": "Info",
+    "reason": "Known recipient",
+    "counterparty": "0xd80f0034f24e714fe24498def21e93af5127d4b0",
+    "amount": "1000000000000000000",
+    "sourceTx": "0x9da3558e74d9b33f16fa7681f9f4cd554c3def8041524aac74ce34e4146d59f6",
+    "sourceIndex": "76",
+    "reactiveTx": "0x95278b853b94be87d34e253ee8f5ddb010105aee43138133311db02dd4f56a09",
+    "block": "9997197",
+    "revision": "1"
+  },
+  "afterFirst": {
+    "observer": "0x0d3187b79f3509e242f552541b58913cc99aff74",
+    "owner": "0x6b0c7846751c79f4a921e7b619eeb4f058714c1f",
+    "version": "v2",
+    "revision": "1",
+    "head": "9997481",
+    "from": "9993386",
+    "active": true,
+    "remaining": "1",
+    "balance": "132819200000000000",
+    "debt": "0",
+    "reserves": "0",
+    "events": [
+      {
+        "id": "0x3f0faad450a71357518487ab9954ba0e31ede5d097967379970bc3da703afa89",
+        "kind": "Transfer",
+        "risk": "Info",
+        "reason": "Known recipient",
+        "counterparty": "0xd80f0034f24e714fe24498def21e93af5127d4b0",
+        "amount": "1000000000000000000",
+        "sourceTx": "0x9da3558e74d9b33f16fa7681f9f4cd554c3def8041524aac74ce34e4146d59f6",
+        "sourceIndex": "76",
+        "reactiveTx": "0x95278b853b94be87d34e253ee8f5ddb010105aee43138133311db02dd4f56a09",
+        "block": "9997197",
+        "revision": "1"
+      }
+    ]
+  },
+  "updateTransaction": "0xa44661e47ca48921c339880ea7dfec5763b3c0a5e1079ba97bd1317f66a24859",
+  "updateReceiptStatus": "0x1",
+  "updateBlock": 9997566,
+  "updatedPolicy": {
+    "chainId": 11155111,
+    "assetKind": "erc20",
+    "address": "0x6b0c7846751c79f4a921e7b619eeb4f058714c1f",
+    "token": "0x4d770c64d73fc6c9d2b3615b7bdc6e3d03e28759",
+    "transferLimit": "500000000000000000",
+    "allowanceLimit": "1000000000000000000",
+    "unfamiliarSpenderHigh": true,
+    "trustedRecipients": [],
+    "trustedSpenders": []
+  },
+  "afterUpdate": {
+    "observer": "0x0d3187b79f3509e242f552541b58913cc99aff74",
+    "owner": "0x6b0c7846751c79f4a921e7b619eeb4f058714c1f",
+    "version": "v2",
+    "revision": "2",
+    "head": "9997583",
+    "from": "9993488",
+    "active": true,
+    "remaining": "1",
+    "balance": "132819200000000000",
+    "debt": "0",
+    "reserves": "0",
+    "events": [
+      {
+        "id": "0x3f0faad450a71357518487ab9954ba0e31ede5d097967379970bc3da703afa89",
+        "kind": "Transfer",
+        "risk": "Info",
+        "reason": "Known recipient",
+        "counterparty": "0xd80f0034f24e714fe24498def21e93af5127d4b0",
+        "amount": "1000000000000000000",
+        "sourceTx": "0x9da3558e74d9b33f16fa7681f9f4cd554c3def8041524aac74ce34e4146d59f6",
+        "sourceIndex": "76",
+        "reactiveTx": "0x95278b853b94be87d34e253ee8f5ddb010105aee43138133311db02dd4f56a09",
+        "block": "9997197",
+        "revision": "1"
+      }
+    ]
+  },
+  "secondSourceTransaction": "0xfff18be66dc9941af227801c1ea69d305cdabaa7c4a4de52857d338fd60ddcdc",
+  "secondSourcePendingCheck": {
+    "block": 12274724,
+    "nonce": 31,
+    "maxFeePerGasWei": "401313",
+    "baseFeePerGasWei": "471260",
+    "receipt": null,
+    "originalPendingTransaction": "0xaa6c3d0dceced892d7193eb45fed329d36c3f488d29a1b80d1cbd63bb70cb7b1",
+    "replacementConfirmed": true
+  },
+  "secondSourceReceiptStatus": "0x1",
+  "secondSourceBlock": 12274729,
+  "secondObservation": {
+    "id": "0x6356d678401b3ff13550f5682bb7dea0ecb157898f8dec46b287c07135ab3be4",
+    "kind": "Transfer",
+    "risk": "High",
+    "reason": "Transfer above limit",
+    "counterparty": "0xd80f0034f24e714fe24498def21e93af5127d4b0",
+    "amount": "1000000000000000000",
+    "sourceTx": "0xfff18be66dc9941af227801c1ea69d305cdabaa7c4a4de52857d338fd60ddcdc",
+    "sourceIndex": "29",
+    "reactiveTx": "0xcd16dad425b2189e22087c3f4c986301f4589eb5d4f574c3ec9e24f1c5863587",
+    "block": "9997853",
+    "revision": "2"
+  },
+  "secondReactiveReceiptStatus": "0x1",
+  "finalSnapshot": {
+    "observer": "0x0d3187b79f3509e242f552541b58913cc99aff74",
+    "owner": "0x6b0c7846751c79f4a921e7b619eeb4f058714c1f",
+    "version": "v2",
+    "revision": "2",
+    "head": "9997858",
+    "from": "9993763",
+    "active": false,
+    "remaining": "0",
+    "balance": "113833200000000000",
+    "debt": "0",
+    "reserves": "0",
+    "events": [
+      {
+        "id": "0x6356d678401b3ff13550f5682bb7dea0ecb157898f8dec46b287c07135ab3be4",
+        "kind": "Transfer",
+        "risk": "High",
+        "reason": "Transfer above limit",
+        "counterparty": "0xd80f0034f24e714fe24498def21e93af5127d4b0",
+        "amount": "1000000000000000000",
+        "sourceTx": "0xfff18be66dc9941af227801c1ea69d305cdabaa7c4a4de52857d338fd60ddcdc",
+        "sourceIndex": "29",
+        "reactiveTx": "0xcd16dad425b2189e22087c3f4c986301f4589eb5d4f574c3ec9e24f1c5863587",
+        "block": "9997853",
+        "revision": "2"
+      },
+      {
+        "id": "0x3f0faad450a71357518487ab9954ba0e31ede5d097967379970bc3da703afa89",
+        "kind": "Transfer",
+        "risk": "Info",
+        "reason": "Known recipient",
+        "counterparty": "0xd80f0034f24e714fe24498def21e93af5127d4b0",
+        "amount": "1000000000000000000",
+        "sourceTx": "0x9da3558e74d9b33f16fa7681f9f4cd554c3def8041524aac74ce34e4146d59f6",
+        "sourceIndex": "76",
+        "reactiveTx": "0x95278b853b94be87d34e253ee8f5ddb010105aee43138133311db02dd4f56a09",
+        "block": "9997197",
+        "revision": "1"
+      }
+    ]
+  },
+  "observationStoppedLog": true,
+  "finalSystemLogTopics": [
+    "0x15fca4b8348be4e206988055f4ba52d98f0ba260e633cf0968042fcfb004a944",
+    "0x15fca4b8348be4e206988055f4ba52d98f0ba260e633cf0968042fcfb004a944"
+  ],
+  "originalObserverPostTest": {
+    "observer": "0x957a53c25752cba2a3c84072a5b1c9f1ddd23baa",
+    "head": "9998112",
+    "active": true,
+    "remaining": "1",
+    "balance": "86089700000000000",
+    "debt": "0",
+    "note": "Original observer not paused by this test."
+  }
+}

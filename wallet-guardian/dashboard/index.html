@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Wallet Guardian — Personal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-workspace="personal">
+  <a href="#main-content" class="skip-link">Skip to risk desk</a>
+  <header class="topbar">
+    <div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="34" height="34" fill="none"><path d="M20 4 34 10v11c0 8-6 13-14 16C12 34 6 29 6 21V10l14-6Z" stroke="currentColor" stroke-width="2"/><path d="m12 20 5 5 11-11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>Wallet Guardian</strong><small>Personal wallet workspace</small></div></div>
+    <div class="mode"><span class="dot"></span> <span id="mode-label">Read-only workspace</span> <span class="divider"></span><span class="no-signing">Testnet signatures optional</span></div>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <nav class="workspace-nav" aria-label="Personal workspace">
+        <p class="section-label">Workspace</p>
+        <a href="#overview" data-workspace-link="overview" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Overview</span></a>
+        <a href="#wallets" data-workspace-link="wallets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7H5a2 2 0 0 1 0-4h13v4M3 5v14a2 2 0 0 0 2 2h15V7"/><path d="M21 11h-6a2 2 0 0 0 0 4h6z"/></svg><span>Wallets</span></a>
+        <a href="#activity" data-workspace-link="activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span>Activity</span></a>
+        <a href="#permissions" data-workspace-link="permissions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><span>Permissions</span></a>
+        <a href="#protection" data-workspace-link="protection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-3 8-8 10-5-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/></svg><span>Protection</span></a>
+        <a href="#alerts" data-workspace-link="alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 6-3 7-3 9h18c0-2-3-3-3-9m-8 12h4"/></svg><span>Alerts</span></a>
+        <a href="#settings" data-workspace-link="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m12 2 1.5 3.2 3.5.7 3-1.4 1.5 2.6-2 2.8v4.2l2 2.8-1.5 2.6-3-1.4-3.5.7L12 22l-1.5-3.2-3.5-.7-3 1.4-1.5-2.6 2-2.8V9.9l-2-2.8L4 4.5l3 1.4 3.5-.7z"/></svg><span>Settings</span></a>
+      </nav>
+      <div class="profile-section"><p class="section-label">Wallet profiles</p><nav id="profiles" aria-label="Wallet profiles"></nav><a class="add-profile-link" href="#wallets" data-workspace-link="wallets">+ Add or manage wallets</a></div>
+      <div class="side-note"><strong>Independent observation</strong><p id="sidebar-note">Profiles and records are stored locally. Read-only sync uses the selected public RPC; it never authorizes funds.</p></div>
+    </aside>
+    <main id="main-content" tabindex="-1">
+      <div id="storage-note" class="workspace-status" role="status">Saved in this browser · recent-block sync</div>
+      <header class="page-heading"><div class="page-heading-copy"><p class="page-location">Personal workspace <span aria-hidden="true">/</span> <span id="page-location">Overview</span></p><h1 id="desk-title" tabindex="-1">Overview</h1><p id="desk-subtitle">See your monitored wallets and recent risk signals at a glance.</p></div><div class="workspace-context"><span class="context-dot"></span><div><strong id="workspace-context-name">Production</strong><small id="workspace-context-scope">All wallets</small></div><a href="#settings" aria-label="Environment settings">Settings</a></div></header>
+      <div data-view="overview">
+        <section class="overview-feature">
+          <div><span class="feature-kicker">Wallet Guardian</span><h2 id="overview-headline">Your wallets, in view.</h2><p id="overview-description">Add a public wallet and choose an asset to start read-only risk monitoring.</p><div class="feature-actions"><a class="primary" href="#wallets">Manage wallets</a><a class="feature-link" href="#protection">Explore protection →</a></div></div>
+          <div class="overview-flow" aria-label="Monitoring flow"><div><span class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><span><strong>On-chain activity</strong><small>Transfers and permissions</small></span></div><div><span class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-3 8-8 10-5-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/></svg></span><span><strong>Policy decision</strong><small>Reactive on supported testnets</small></span></div><div><span class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 6-3 7-3 9h18c0-2-3-3-3-9m-8 12h4"/></svg></span><span><strong>Review &amp; notify</strong><small>Local or independent alerts</small></span></div></div>
+        </section>
+      <div class="stats workspace-stats" id="stats" aria-label="Local observation summary" aria-live="polite"></div>
+      <section class="risk-management" id="reactive-overview" hidden aria-label="Reactive observer overview"><div class="section-head"><div><h2>Reactive coverage</h2><p>Linked observers are refreshed in bounded rounds while Personal is open.</p></div><span class="tag" id="observer-total">0 linked</span></div><p id="observer-alert-banner" class="approval-note" role="status"></p><div id="observer-overview-list"></div></section>
+        <div class="quick-actions" aria-label="Common actions">
+          <a href="#activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><span><strong>Recent activity</strong><small>Sync and inspect chain records</small></span><span aria-hidden="true">→</span></a>
+          <a href="#permissions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg><span><strong>Permissions</strong><small>Review approvals and delegation</small></span><span aria-hidden="true">→</span></a>
+          <a href="#alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 6-3 7-3 9h18c0-2-3-3-3-9m-8 12h4"/></svg><span><strong>Risk alerts</strong><small>Review signals and notifications</small></span><span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div data-view="wallets" hidden>      <section id="personal-tools" class="personal-tools" aria-label="Personal testing configuration">
+        <section class="risk-management wallet-directory" aria-label="Saved wallet profiles"><div class="section-head"><div><h2>Monitored hot wallets</h2><p>One monitoring policy per wallet, network and asset. Existing cold monitoring profiles are retained as legacy records.</p></div><span class="tag" id="wallet-profile-count">0 profiles</span></div><div id="wallet-directory-list"></div></section>
+        <div class="setup-grid">
+          <details class="setup-card" id="profile-card" open>
+            <summary>Add hot wallet <small>Network, token &amp; risk policy</small></summary>
+            <form id="profile-form" class="data-form profile-form">
+              <div class="form-heading wide"><h3>Wallet identity</h3><p>One policy per network and asset. Add more assets to the same wallet as separate policies.</p></div>
+              <label class="wide">Hot wallet name<input name="name" placeholder="My hot wallet" required maxlength="60"></label>
+              <input type="hidden" name="type" value="personal">
+              <label class="wide">Public wallet address<input name="address" placeholder="0x…" autocomplete="off" required maxlength="42"></label>
+              <label>Network<span class="select-shell"><select name="chainId" id="network-select" required></select></span><small id="network-id">Chain ID is selected automatically</small></label>
+              <label>Token<span class="select-shell"><select id="token-select" required></select></span><small id="token-description">Choose a supported token.</small></label>
+              <label class="wide" id="token-address-field">ERC-20 token address<input id="token-address" name="token" placeholder="Choose a token or custom address" autocomplete="off" required maxlength="42" readonly></label>
+              <label class="wide" id="custom-token-name-field" hidden>Custom token name<input id="custom-token-name" name="tokenName" placeholder="e.g. My test token" maxlength="40" autocomplete="off" disabled></label>
+              <div class="form-heading wide"><h3>Risk thresholds</h3><p>Amounts are in token units. Larger or unfamiliar actions are flagged for review.</p></div>
+              <label><span id="transfer-limit-label">Unfamiliar transfer limit (token units)</span><input id="transfer-limit" name="transferLimit" inputmode="decimal" value="1" required maxlength="80"></label>
+              <label id="approval-limit-field">Approval limit (token units)<input id="approval-limit" name="allowanceLimit" inputmode="decimal" value="1" required maxlength="80"></label>
+              <div class="address-editor" id="recipient-editor" aria-label="Known recipients"><h3>Known recipients</h3><p>Trusted transfer destinations.</p><input type="hidden" name="trustedRecipients" id="trustedRecipients"><div id="recipient-rows" class="address-rows"></div><div class="address-controls"><input id="recipient-input" aria-label="Recipient address to add" placeholder="0x…" maxlength="42" autocomplete="off"><button id="recipient-add" type="button" class="secondary">Add</button></div><label class="file-pick">Import CSV / Excel (.xlsx)<input id="recipient-file" type="file" accept=".csv,.xlsx"></label><p id="recipient-message" class="form-message" role="status"></p></div>
+              <div class="address-editor" id="spender-editor" aria-label="Trusted spenders"><h3>Trusted spenders</h3><p>Contracts you recognize for allowance review.</p><input type="hidden" name="trustedSpenders" id="trustedSpenders"><div id="spender-rows" class="address-rows"></div><div class="address-controls"><input id="spender-input" aria-label="Spender address to add" placeholder="0x…" maxlength="42" autocomplete="off"><button id="spender-add" type="button" class="secondary">Add</button></div><label class="file-pick">Import CSV / Excel (.xlsx)<input id="spender-file" type="file" accept=".csv,.xlsx"></label><p id="spender-message" class="form-message" role="status"></p></div>
+              <label class="wide option-row" id="strict-approval-field"><input type="checkbox" name="unfamiliarSpenderHigh"><span><strong>Strict authorization policy</strong><small>Flag positive approvals to unfamiliar spenders as high risk.</small></span></label>
+              <label class="wide option-row"><input type="checkbox" name="autoSync" checked><span><strong>Automatic chain sync</strong><small>Fetch bounded recent records after save, on reopen, and periodically while Personal is open. Public wallet and ERC-20 contract addresses, where applicable, are used for read-only RPC observations.</small></span></label>
+              <p class="wide form-message" id="rpc-address"></p>
+              <button class="primary wide" type="submit">Save hot wallet profile</button>
+              <p class="form-message wide" id="profile-message" role="status"></p>
+            </form>
+          </details>
+        </div>
+      </section>
+        <section class="risk-management recovery-directory" aria-label="Recovery address book">
+          <div class="section-head"><div><h2>Recovery destinations</h2><p>Cold Wallet or CEX deposit address · reference only</p></div><span id="recovery-count" class="tag">0 destinations</span></div>
+          <div id="recovery-list"></div>
+          <form id="recovery-form" class="data-form recovery-form">
+            <div class="form-heading wide"><h3>Add a recovery destination</h3><p>Keep recovery contacts separate from monitored hot wallets. No token rules, allowances or automatic transfers are configured here.</p></div>
+            <label>Destination name<input name="name" placeholder="My cold wallet" required maxlength="60"></label>
+            <label>Type<span class="select-shell"><select name="kind"><option value="cold">Cold Wallet</option><option value="cex">CEX Deposit</option></select></span></label>
+            <label>Network<span class="select-shell"><select name="chainId" id="recovery-network" required></select></span></label>
+            <label>Public receiving address<input name="address" placeholder="0x…" required maxlength="42" autocomplete="off"></label>
+            <p class="wide approval-note">Verify that you control the Cold Wallet, or that the exchange supports the exact network and asset. Saved addresses are not verified by the app, do not receive funds automatically, and are not trusted recipients or spenders.</p>
+            <button class="primary wide" type="submit">Save recovery destination</button><p id="recovery-message" class="form-message wide" role="status"></p>
+          </form>
+        </section>
+      </div>
+      <div data-view="activity" hidden>      <section id="monitoring-permissions" class="risk-management" aria-label="Permissions and read-only synchronization">
+        <div class="section-head"><div><h2>Recent chain sync</h2><p id="permission-note">Save a wallet profile to review monitoring permissions.</p></div><button type="button" class="secondary" id="sync-now" disabled>Sync chain records</button></div>
+        <div class="approval-note"><strong>No token spending permission needed.</strong> Read-only log retrieval and Reactive event subscriptions do not require ERC-20 spending approval. A Reactive observer needs its own deployment and execution funding; you can link a compatible deployed observer in Dev Testing. No deployment or token allowance is requested here.</div>
+        <p class="approval-note" id="sync-status" role="status">No wallet-specific chain query yet.</p>
+      </section>
+          <details class="setup-card" id="event-card">
+            <summary>Manual observation <small>Optional fallback</small></summary>
+            <form id="event-form" class="data-form">
+              <label class="wide">Wallet profile<span class="select-shell"><select name="profileId" id="event-profile" required></select></span></label>
+              <label class="wide">Event type<span class="select-shell"><select name="kind" id="event-kind"><option value="transfer">ERC-20 Transfer (outbound)</option><option value="approval">ERC-20 Approval</option></select></span></label>
+              <label class="wide">Transaction hash<input name="hash" placeholder="0x…" required maxlength="66" autocomplete="off"></label>
+              <label id="log-index-field">Log index<input id="log-index" name="logIndex" type="number" min="0" max="999999999" step="1" required></label>
+              <label>Amount (token units)<input name="amount" id="event-amount" inputmode="decimal" required maxlength="80"></label>
+              <label class="wide" id="counterparty-label"><span id="counterparty-text">Recipient address</span><input name="counterparty" placeholder="0x…" required maxlength="42" autocomplete="off"></label>
+              <label id="unlimited-label" class="wide check-label" hidden><input type="checkbox" id="unlimited" name="unlimited"> Unlimited approval (uint256 max)</label>
+              <button class="primary wide" type="submit" id="save-event">Save observation</button>
+              <p class="form-message wide" id="event-message" role="status"></p>
+            </form>
+          </details>
+</div>
+      <div data-view="permissions" hidden>      <section id="approval-management" class="risk-management" aria-label="Contract approval management">
+        <div class="section-head"><div><h2>Contract approval risk</h2><p>Review observed ERC-20 approvals from recent RPC logs and optional manual records, not current allowances.</p></div><button id="record-approval" class="secondary" type="button">Record approval</button></div>
+        <div id="approval-summary" class="approval-summary"></div>
+        <div class="allowance-monitor" id="current-allowance-panel" hidden><h3>Current allowance check</h3><p>Known or recently observed spenders only. Reads token allowance at a common source-chain block, not a full list of permissions.</p>
+          <form id="allowance-form" class="observer-form"><label>Optional additional spender address<input id="allowance-target" placeholder="0x…" maxlength="42" autocomplete="off"></label><button type="submit" class="secondary">Check current allowances</button></form>
+          <p id="allowance-status" class="approval-note" role="status">Select Check current allowances to read up to 20 addresses.</p><div id="allowance-results"></div>
+        </div>
+        <p class="approval-note">A zero-allowance record may indicate a permission change; verify the current on-chain allowance before acting. Acknowledging risk does not revoke or change permissions.</p>
+      </section>
+      <section id="account-state-panel" class="risk-management" hidden aria-label="Account delegation risk"><div class="section-head"><div><h2>Account delegation state</h2><p>Ethereum and Sepolia · current EIP-7702-style delegation code snapshot, not a history of authorizations.</p></div><button type="button" id="account-state-refresh" class="secondary">Check account state</button></div><p id="account-state-status" class="approval-note" role="status">Not checked.</p><div id="account-state-result"></div></section>
+<section class="risk-management route-empty" id="permission-empty" hidden><h2>Permission checks unavailable for this profile</h2><p>Native ETH does not have ERC-20 allowances. Account delegation checks are available on Ethereum and Sepolia.</p></section></div>
+      <div data-view="protection" hidden>
+<section class="workspace-notice"><strong>Rules you control</strong><p>Configure risk rules and a fixed Cold Wallet. Read-only monitoring needs no spending permission. Automatic recovery requires your separate finite token approval and activation; Reactive can then request bounded transfers without another incident-time signature.</p></section>
+<section class="risk-management route-empty" id="protection-empty"><h2>Choose a wallet profile</h2><p>Select a saved wallet from the sidebar to manage its protection policy.</p><a class="secondary" href="#wallets">Manage wallets</a></section>
+        <div id="saved-policy" class="saved-policy" hidden></div>
+        <section id="recovery-preference-panel" class="risk-management recovery-preference" hidden aria-label="Manual recovery preferences">
+          <div class="section-head"><div><h2>Emergency recovery</h2><p>Review the selected Hot Wallet asset and your preferred receiving address.</p></div><span class="tag">Read-only · user confirmation required</span></div>
+          <div id="recovery-preference-state"></div>
+          <div class="recovery-balance" aria-label="Selected wallet asset balance">
+            <div class="recovery-balance-head"><div><h3>Current asset balance</h3><p>Read one configured asset directly from its source chain.</p></div><button id="recovery-balance-refresh" type="button" class="secondary">Check current balance</button></div>
+            <div id="recovery-balance-result" class="recovery-balance-result" aria-live="polite">Not checked in this session.</div>
+          </div>
+          <form id="recovery-preference-form" class="observer-form"><label>Preferred recovery destination<span class="select-shell"><select name="destinationId" id="recovery-preference-select"><option value="">No preferred destination</option></select></span></label><button type="submit" class="secondary">Save preference</button></form>
+          <p id="recovery-preference-message" class="approval-note" role="status">Never grants token permissions or initiates transfers. Check the destination separately in your own wallet if recovery is needed.</p>
+          <div class="recovery-checklist"><h3>Emergency review</h3><ol><li>Inspect the source transaction and Reactive risk decision.</li><li>Check current asset balance and authorization status; an old event does not establish current ownership or permissions.</li><li>Independently verify the receiving address, supported network and asset. If you decide to recover assets, confirm the action in your trusted wallet separately.</li></ol><p>This manual review panel does not send transactions. Automatic recovery below requires separately confirmed deployment, finite approval and activation.</p></div>
+          <div class="observer-actions"><a href="#wallets">Manage recovery addresses ↗</a></div>
+        </section>
+        <section id="allowance-recovery-panel" class="risk-management recovery-desk" hidden aria-label="Automatic token recovery">
+          <header class="recovery-header"><div><h2>Protect the tokens you keep.</h2><p>Set the boundaries once. Reactive watches for your risk signals and requests recovery to your fixed Cold Wallet.</p></div><span class="recovery-network-label">Sepolia + Lasna testnet</span></header>
+          <div class="recovery-route" aria-label="Protection path"><div><span class="recovery-route-icon" aria-hidden="true">↗</span><div><strong>Hot Wallet</strong><small>Tokens stay with you</small></div></div><span aria-hidden="true">→</span><div><span class="recovery-route-icon" aria-hidden="true">⌁</span><div><strong>Reactive</strong><small>Evaluate your rules</small></div></div><span aria-hidden="true">→</span><div><span class="recovery-route-icon" aria-hidden="true">◇</span><div><strong>Cold Wallet</strong><small>Fixed recovery destination</small></div></div></div>
+          <div class="recovery-toolbar"><label>Protection instance<select id="recovery-instance-select" aria-label="Protection instance"><option>No deployment saved</option></select></label><div class="recovery-toolbar-actions"><button id="recovery-refresh" type="button" class="secondary">Refresh chain state</button><button id="allowance-plan-export" type="button" class="secondary">Export history</button><label class="recovery-file-button">Import history<input id="recovery-import" type="file" accept="application/json,.json"></label></div></div>
+          <p id="recovery-storage-message" class="recovery-notice" role="status"></p>
+          <div id="recovery-health" class="recovery-health" aria-live="polite"></div>
+          <div id="recovery-migration" class="recovery-notice" hidden></div>
+          <details id="recovery-draft" class="recovery-disclosure" open><summary>Prepare a new protection policy <small>A local draft does not change deployed contracts</small></summary><form id="allowance-policy-form" class="observer-form"><label>Maximum recovery (token units)<input name="maxAmount" inputmode="decimal" placeholder="e.g. 5" required maxlength="80"></label><label>Valid for (hours)<input name="hours" type="number" min="1" max="720" value="24" required></label><button type="submit" class="secondary">Prepare new instance</button></form></details>
+          <details class="recovery-disclosure" id="recovery-policy-details"><summary>Review this instance’s fixed policy <small>Compare its token, Cold Wallet and limits with your local settings</small></summary><div id="allowance-policy-summary" class="recovery-policy-summary"></div></details>
+          <div class="recovery-setup"><nav aria-label="Protection setup steps"><ol id="recovery-steps" class="recovery-steps"></ol></nav><div class="recovery-step-workspace"><div class="recovery-step-heading"><span id="recovery-step-network" class="tag">Select a step</span><h3 id="recovery-step-title" tabindex="-1">Prepare your policy</h3><p id="recovery-step-description">Choose a Sepolia ERC-20 Hot Wallet and save a same-network Cold Wallet preference.</p></div><p id="recovery-wallet-status" class="recovery-wallet-status" role="status">No wallet connection requested.</p><button id="recovery-switch-network" type="button" class="secondary">Connect and switch network</button>
+          <form id="allowance-action-form" class="observer-form"><input name="action" type="hidden" value="deploy-engine"><label id="recovery-funding-field">Execution funding (native test token)<input name="funding" inputmode="decimal" value="0.15" maxlength="24"></label><label id="recovery-quota-field" hidden><span id="recovery-quota-label">Positive event budget (legacy)</span><input name="quota" type="number" min="1" max="100" value="5"><small>Legacy engines count every matching positive event. New risk-budget engines count only risk events here, with a separate total-event ceiling below. At either applicable limit, monitoring stops. Funds and token permission remain separate.</small></label><label id="recovery-total-budget-field" hidden>Total matching event ceiling<input name="eventBudget" type="number" min="1" max="1000" value="100"><small>Caps distinct valid matching events, including normal and zero-value activity. Must be at least the risk decisions budget.</small></label><label id="recovery-event-field" hidden>Recorded risk event ID<input name="eventId" placeholder="0x…" maxlength="66"></label><button type="submit" class="primary" id="allowance-review">Review this step</button></form>
+          <div id="allowance-review-summary" class="recovery-review-summary"></div><div class="recovery-confirm-actions"><button id="allowance-submit" class="primary" type="button" disabled>Confirm in wallet</button><button id="allowance-receipt" class="secondary" type="button" disabled>Check pending receipt</button></div><p id="automatic-recovery-status" class="recovery-notice" role="status">Every setup action needs your own wallet confirmation. Reviewing never sends a transaction.</p></div></div>
+          <details class="recovery-disclosure"><summary>Contract addresses and chain policy <small>Verified independently of browser settings</small></summary><form id="allowance-address-form" class="observer-form"><label>Lasna recovery engine<input name="reactive" placeholder="Filled after deployment, or paste 0x…" maxlength="42" autocomplete="off"></label><label>Sepolia Guardian<input name="guardian" placeholder="Filled after deployment, or paste 0x…" maxlength="42" autocomplete="off"></label><button type="submit" class="secondary" id="allowance-verify">Save and verify addresses</button></form><div id="allowance-pair-summary"></div></details>
+          <section class="recovery-execution" aria-label="Recovery execution history"><div class="recovery-subhead"><div><h3>From signal to recovery</h3><p>Confirmed events from both networks. A requested callback does not prove tokens moved.</p></div><span class="tag">12-block confirmation</span></div><div id="recovery-events"></div><p id="recovery-event-status" class="recovery-notice"></p></section>
+          <section class="recovery-maintenance" aria-label="Execution maintenance"><div><h3>Keep protection running</h3><p>Top-ups credit service-provider reserves and clear debt first. Retry only a recorded risk; each request still costs gas.</p></div><div class="recovery-maintenance-actions"><button data-recovery-action="fund-engine" type="button" class="secondary">Fund Lasna execution</button><button data-recovery-action="fund-guardian" type="button" class="secondary">Fund Sepolia callbacks</button><button data-recovery-action="retry-callback" type="button" class="secondary">Retry callback request</button><button data-recovery-action="retry-guardian" type="button" class="secondary">Retry accepted recovery</button></div></section>
+          <section class="recovery-emergency" aria-label="Emergency controls"><div><h3>Stop this protection</h3><p>Disable the Guardian and revoke its token allowance on Sepolia. Each action is separate. Pausing Lasna cannot cancel a callback already in flight.</p><p id="recovery-emergency-scope"></p></div><div class="recovery-emergency-actions"><button data-recovery-action="disarm" type="button" class="danger">Disable Guardian</button><button data-recovery-action="revoke" type="button" class="danger">Revoke token allowance</button><button data-recovery-action="pause" type="button" class="secondary">Pause Lasna monitoring</button></div><small>Each control checks only its own network. If the wallet request cannot be confirmed, inspect your wallet history before retrying. Confirmed owner transactions must precede the callback to prevent recovery.</small></section>
+          <section class="recovery-test-tools" aria-label="Dev Testing tools"><h3>Test and clean up this policy</h3><p>Sepolia only. A bounded self-approval creates a real risk event and may transfer authorized tokens to your fixed Cold Wallet. Each action requires review and wallet confirmation.</p><button type="button" class="secondary" data-recovery-action="test-approval">Prepare test approval</button> <button type="button" class="secondary" data-recovery-action="revoke-test">Clear test self-allowance</button><p>Clearing the test allowance does not revoke Guardian permission. Use the emergency controls to stop protection.</p></section><section class="recovery-history"><h3>Saved instances and transactions</h3><div id="recovery-instance-history"></div></section>
+          <p class="recovery-boundary">One token, one fixed Cold Wallet, one successful recovery. Amount = min(balance, allowance, cap). Expiry does not revoke allowance. Native ETH is observation-only. This cannot reverse a completed transfer or guarantee transaction priority.</p>
+        </section>
+        <details class="setup-card" id="policy-editor" hidden><summary>Edit monitoring policy <small>Local settings or V2 observer updates only</small></summary>
+          <form id="policy-edit-form" class="data-form">
+            <p class="wide">This editor does not update automatic recovery contracts. Save local monitoring settings separately, or apply changed risk rules to a verified V2 / guarded observer on Lasna. On-chain updates preserve the observer address and prior decisions. A local-only rule change detaches the linked observer without stopping it.</p>
+            <label>Unfamiliar transfer limit<input name="transferLimit" inputmode="decimal" required maxlength="80"></label>
+            <label id="edit-approval-field">Approval limit<input name="allowanceLimit" inputmode="decimal" required maxlength="80"></label>
+            <label class="wide">Known recipients (one address per line)<textarea name="trustedRecipients" rows="3" maxlength="10000"></textarea></label>
+            <label class="wide" id="edit-spenders-field">Trusted spenders (one address per line)<textarea name="trustedSpenders" rows="3" maxlength="10000"></textarea></label>
+            <label class="wide option-row" id="edit-strict-field"><input type="checkbox" name="unfamiliarSpenderHigh"><span>Strict authorization policy</span></label>
+            <label class="wide option-row"><input type="checkbox" name="autoSync"><span>Automatic chain sync</span></label>
+            <button type="submit" id="policy-local-save" class="secondary wide">Save local policy</button><div class="wide policy-wallet-actions"><button type="button" id="policy-update-wallet" class="primary" disabled>Review &amp; update on-chain</button><button type="button" id="policy-verify-wallet" class="secondary" disabled>Verify policy update receipt</button><button type="button" id="policy-reconcile-wallet" class="secondary" hidden disabled>Reconcile completed receipt</button></div><p class="form-message wide" id="policy-chain-message" role="status">Connect to Lasna only for explicitly confirmed owner updates.</p><p class="form-message wide" id="policy-edit-message" role="status"></p>
+          </form>
+        </details>
+<section class="risk-management route-empty" id="reactive-unavailable" hidden><h2>Reactive observer availability</h2><p id="reactive-unavailable-text"></p><a class="secondary" href="#settings">Environment settings</a></section>      <section id="reactive-panel" class="risk-management" aria-label="Reactive Network observer" hidden>
+        <div class="section-head"><div class="section-heading-icon"><span class="operation-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="6" stroke="currentColor" stroke-width="2"/><path d="M16 3v6m0 14v6M3 16h6m14 0h6M7 7l4 4m10 10 4 4m0-18-4 4M11 21l-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><h2>Alert-only observer <span class="inline-network">Lasna</span></h2><p>Chain-side Transfer and Approval decisions, independent of this browser.</p></div></div><button type="button" class="secondary" id="observer-refresh" disabled>Refresh observer</button></div>
+        <div id="protection-readiness" class="protection-readiness" role="status"><h3>Awaiting verification</h3><p>Link an observer to verify monitoring and test vault readiness.</p></div>
+        <form id="observer-form" class="observer-form"><label>Deployed observer address <input id="observer-address" placeholder="0x…" autocomplete="off" required></label><button type="submit" class="secondary" id="observer-link">Verify &amp; link</button></form>
+        <p class="approval-note live-status" id="observer-status" role="status">No observer linked.</p>
+
+        <div id="observer-results" class="observer-snapshot"></div>
+        <section id="fee-budget-panel" class="observer-budget" aria-label="Reactive execution fee budget">
+          <div class="section-head"><div class="section-heading-icon"><span class="operation-icon budget-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 8h22v16H5zM20 8v16M10 13h5m-5 6h5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="16" r="1.5" fill="currentColor"/></svg></span><div><h3>Execution budget</h3><p>Live system pricing · illustrative scenario</p></div></div><button type="button" id="fee-refresh" class="secondary">Refresh fee quote</button></div>
+          <label class="budget-input">Assumed react() gas units<input id="fee-assumed-gas" type="number" min="1" max="900000" step="1" value="150000"></label>
+          <p id="fee-status" class="approval-note" role="status">Fee quote not read yet.</p><div id="fee-budget-results"></div>
+          <p class="approval-note">Retained balance and reserves are separate from debt. Matching events that do not consume an observation may still incur execution fees. Actual future gas, price and delivery are not guaranteed.</p>
+        </section>
+        <section id="direct-deploy" class="observer-budget direct-deploy" aria-label="Deploy Reactive observer on Lasna">
+          <div class="section-head"><div><h3>Deploy Reactive monitoring</h3><p>Dev Testing · Sepolia ERC-20 → Lasna</p></div><span class="tag">Wallet confirmation</span></div>
+          <p class="approval-note">Reactive risk decisions are the primary mode. The isolated vault is an optional laboratory demonstration only. No approvals or access to your hot wallet's existing assets. Every deployment and owner operation needs a separate wallet confirmation.</p>
+          <form id="direct-deploy-form" class="observer-form">
+            <label>Observer mode<span class="select-shell"><select name="variant"><option value="v2">Reactive risk alerts · V2</option><option value="guarded">Guarded vault · lab only</option></select></span></label>
+            <label>Execution funding (lREACT)<input name="funding" type="text" inputmode="decimal" value="0.15" maxlength="24" required></label>
+            <label><span id="recovery-quota-label">Positive event budget (legacy)</span><input name="quota" type="number" min="1" max="100" step="1" value="5" required></label>
+            <button type="submit" id="deploy-review" class="secondary">Review with wallet</button>
+          </form>
+          <div id="deploy-review-summary"></div>
+          <div class="observer-actions"><button type="button" id="deploy-submit" class="primary" disabled>Deploy with wallet</button><button type="button" id="deploy-verify" class="secondary" disabled>Verify deployment &amp; link</button></div>
+          <p id="deploy-status" class="approval-note live-status" role="status">Select the Lasna network in your wallet, then review. A guarded vault requires an owner different from the monitored hot wallet; execution funding does not fund the vault.</p>
+        </section>
+        <section id="test-vault-panel" class="observer-budget" aria-label="Isolated test vault" hidden>
+          <div class="section-head"><div><h3>Isolated test vault · Lab</h3><p>Experimental chain-state hold on High decisions · Lasna testnet only</p></div><span id="vault-state" class="tag">Not verified</span></div>
+          <div id="vault-summary"></div><div id="vault-transitions" class="vault-transitions"></div>
+          <p class="approval-note">Vault funds are separate from observer execution funding. A high-risk decision prevents withdrawals until the separate owner explicitly releases the hold. It never moves funds automatically or affects the monitored EOA.</p>
+          <form id="vault-action-form" class="observer-form"><label>Owner action<span class="select-shell"><select name="action"><option value="deposit">Deposit test lREACT</option><option value="withdraw">Withdraw to fixed owner</option><option value="release">Release hold after review</option></select></span></label><label>Amount (lREACT; not used for release)<input name="amount" type="text" inputmode="decimal" value="0.01" maxlength="24"></label><button type="submit" id="vault-action" class="secondary">Review &amp; request signature</button></form>
+          <div class="observer-actions"><button id="vault-verify" type="button" class="secondary" disabled>Verify vault receipt</button></div><p id="vault-status" class="approval-note live-status" role="status">No vault transaction requested.</p>
+        </section>
+        <div class="observer-workflows">
+        <details id="observer-plan" class="setup-card"><summary>Prepare on-chain observer deployment <small>Testnet · review before signing separately</small></summary>
+          <ol class="observer-checklist"><li>Confirm Sepolia asset, wallet and risk policy.</li><li>Read the Lasna fee scenario below and choose an observation quota.</li><li>Download a reviewed V2 plan; deploy and fund separately with your own wallet.</li><li>Verify &amp; link the deployed address; review the owner and start the subscription.</li></ol>
+          <form id="observer-plan-form" class="observer-form"><label>Observation limit (1–100)<input name="quota" type="number" min="1" max="100" step="1" value="5" required></label><button type="submit" class="secondary">Download V2 plan</button></form>
+          <p class="approval-note" id="observer-plan-estimate" role="status">Read a fee quote to estimate the requested quota.</p>
+          <p class="approval-note" id="observer-plan-status" role="status">Exports reviewed constructor and rule-update arguments. No wallet connection or transaction.</p>
+        </details>
+        <details id="observer-operations" class="setup-card" hidden><summary>Owner operations <small>Review a start or pause plan</small></summary>
+          <form id="observer-operation-form" class="observer-form"><label>Operation<span class="select-shell"><select name="action"><option value="start">Start / restart observation</option><option value="pause">Pause observation</option></select></span></label><label>Start quota<input name="quota" type="number" min="1" max="100" step="1" value="5"></label><button type="submit" class="secondary">Download owner plan</button></form>
+          <div class="observer-actions"><button type="button" id="owner-start-wallet" class="primary" disabled>Start with wallet</button><button type="button" id="owner-verify-wallet" class="secondary" disabled>Verify operation receipt</button></div>
+          <p class="approval-note" id="observer-operation-status" role="status">Download a review plan or request separate wallet signatures to start or pause a supported observer. Unlinking locally does not pause a subscription. Change rules through the on-chain policy editor.</p>
+        </details>
+        </div>
+        <div class="observer-actions"><button type="button" id="observer-unlink" class="secondary" disabled>Unlink observer</button><button type="button" id="observer-history-export" class="secondary" disabled>Export local history</button><a href="https://dev.reactive.network/economy" target="_blank" rel="noopener noreferrer">Funding and debt guide ↗</a></div>
+        <div id="observer-history"></div>
+        <p class="approval-note">Testnet only. Linking reads public RPC data; linking itself does not request a signature or token permission. Direct testnet deployments require separate wallet confirmation. The original observer can verify listed addresses but cannot exclude extra entries. The configurable observer verifies trusted-list counts and membership.</p>
+      </section>
+
+</div>
+      <div data-view="alerts" hidden><section id="reactive-incidents" class="risk-management" aria-label="Confirmed Reactive incidents" hidden>
+        <div class="section-head"><div><h2>Reactive incident center</h2><p>High-risk decisions confirmed at the time of a chain read; separate from local RPC observations.</p></div><span class="tag" id="reactive-incident-count">0 incidents</span></div>
+        <p class="approval-note">Review the decision, check the current asset balance and verify your preferred recovery address. No asset transfer or permission change is triggered by a review.</p>
+        <div id="reactive-incident-list"></div></section>
+      <section class="risk-management" id="browser-alerts"><div class="section-head"><div><h2>Browser notifications</h2><p>Receive risk notices while this workspace is open.</p></div></div>        <div class="observer-actions"><button type="button" id="observer-notifications" class="secondary">Enable browser alerts</button><p class="approval-note" id="observer-notification-status" role="status">Browser alerts are optional and work only while this workspace is running.</p></div>
+        <p id="account-alert-banner" class="approval-note" role="status"></p>
+</section>      <section id="telegram-panel" class="risk-management" aria-label="Independent Telegram notifications" hidden>
+        <div class="section-head"><div class="section-heading-icon"><span class="operation-icon telegram-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="m5 14 22-8-6 21-6-8-10-5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m15 19 12-13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><h2>Telegram alerts</h2><p>Confirmed risk and health notices, even with the browser closed. Review chain-side decisions in <a href="#protection">Protection</a>.</p></div></div><span class="tag" id="telegram-linked">0 linked observers</span></div>
+        <div class="telegram-setup-path"><div><span class="setup-step">1</span><strong>Export configuration</strong><small>Public linked policies only</small></div><span class="path-arrow" aria-hidden="true">→</span><div><span class="setup-step">2</span><strong>Run your worker</strong><small>Trusted always-on host</small></div><span class="path-arrow" aria-hidden="true">→</span><div><span class="setup-step">3</span><strong>Private Bot chat</strong><small>Explicitly enable delivery</small></div></div>
+        <form id="telegram-config-form" class="observer-form"><label>Poll interval (seconds)<input name="pollSeconds" type="number" min="30" max="3600" step="1" value="60" required></label><label>Low quota warning<input name="lowQuota" type="number" min="1" max="100" step="1" value="2" required></label><label>Low funding warning (estimated executions)<input name="lowFundingExecutions" type="number" min="1" max="100" step="1" value="2" required></label><label class="check-label"><input type="checkbox" name="notifyExisting"> Include existing confirmed High records on first run</label><button type="submit" class="secondary" id="telegram-export">Download notifier config</button></form>
+        <p id="telegram-status" class="approval-note" role="status">Export only public policies and observer addresses, then run the local notifier on a trusted always-on host. No Bot token or Chat ID is stored in this browser. The worker must be configured separately.</p>
+        <a href="../NOTIFIER.md" target="_blank" rel="noopener noreferrer">Telegram setup guide ↗</a>
+      </section>
+
+</div>
+      <div data-view="activity alerts" hidden>      <nav id="observations" class="observation-tabs" aria-label="Observation type">
+        <button type="button" data-kind="all" aria-pressed="true">All observations</button>
+        <button type="button" data-kind="transfer" aria-pressed="false">Transfers</button>
+        <button type="button" data-kind="approval" aria-pressed="false">Contract approvals</button>
+      </nav>
+      <div class="workbench">
+        <section class="events" aria-label="Risk observations">
+          <div class="section-head"><div><h2 id="observation-heading">Observation inbox</h2><p id="scope-label">All wallets · user-entered observations</p></div><label class="filter">Risk <span class="select-shell"><select id="risk-filter"><option value="all">All</option><option value="attention">Needs attention</option><option value="high">High</option><option value="review">Review</option><option value="unknown">Unavailable</option><option value="info">Info</option></select></span></label></div>
+          <div id="events" class="event-list"></div>
+        </section>
+        <section class="detail" aria-label="Observation details" id="detail" aria-live="polite"></section>
+      </div>
+</div>
+      <div data-view="alerts" hidden>      <section class="audit"><div class="section-head"><div><h2>Personal review activity</h2><p id="audit-description">Browser-local review records · not a verified transaction history</p></div><span class="tag">No wallet access</span></div><div id="audit-list"></div></section>
+</div>
+      <div data-view="settings" hidden>      <section class="settings-bar" aria-label="Environment settings">
+        <div class="environment-identity"><span class="environment-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none"><rect x="4" y="4" width="16" height="7" rx="2" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="13" width="16" height="7" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 7.5h.01m0 9h.01M10 7.5h6m-6 9h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><strong id="environment-label">Production</strong><p id="environment-note">Mainnet networks only; test data is stored separately.</p></div></div>
+        <label class="environment-toggle"><span>Dev Testing<small>Use testnets exclusively</small></span><input type="checkbox" id="dev-testing" role="switch"></label>
+      </section>
+<section class="risk-management route-empty"><h2>Data &amp; privacy</h2><p>Profiles and review records stay in this browser. Mainnet and testnet data are stored independently. Public RPC queries include configured public addresses; observation does not require wallet connection or asset permission; optional Lasna deployment and owner actions request separate signatures.</p></section></div>
+    </main>
+  </div>
+  <footer>Wallet Guardian · Read-only monitoring · Opt-in recovery on Sepolia / Lasna testnets</footer>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

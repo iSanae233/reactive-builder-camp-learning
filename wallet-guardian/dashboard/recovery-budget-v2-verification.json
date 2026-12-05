@@ -1,0 +1,23 @@
+{
+  "mode": "isolated Chrome; synthetic wallets and mocked RPC only",
+  "engineVariant": "V2 dual budgets",
+  "setupTransactions": 12,
+  "cleanupTransactions": 4,
+  "checks": [
+    "six-step setup",
+    "pending receipt after reload without resending",
+    "finite approval",
+    "durable history in a new tab",
+    "replacement blocked until old Guardian disabled and allowance zero",
+    "Sepolia emergency controls during Lasna outage",
+    "Lasna pause during Sepolia outage",
+    "replacement setup after cleanup",
+    "actual-result display distinct from request",
+    "mobile 390px without horizontal overflow",
+    "storage failure after hash preserves pending receipt through reload",
+    "integrated bounded test approval and cleanup",
+    "plain-language immutable policy examples"
+  ],
+  "pageErrors": [],
+  "liveTransactions": false
+}

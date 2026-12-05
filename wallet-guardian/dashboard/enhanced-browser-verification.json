@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-05",
+  "mode": "isolated browser test origin",
+  "demo": {
+    "verifiedRevisionBadge": "Verified revisions 1 → 2",
+    "revision1": "Info · Known recipient",
+    "revision2": "High · Transfer above limit",
+    "linkedTransactionsVisible": true
+  },
+  "personal": {
+    "initialProductionProfiles": 0,
+    "devTestingNetwork": 11155111,
+    "liveObserver": "0x0d3187b79f3509e242f552541b58913cc99aff74",
+    "block": 9998076,
+    "policyRevision": 2,
+    "exactTrustedListMatch": true,
+    "executionState": "Stopped",
+    "remaining": 0,
+    "balanceLreact": "0.1138332",
+    "reservesLreact": "0",
+    "debtLreact": "0",
+    "confirmedRecords": 2,
+    "confirmedThrough": 9998064,
+    "highRiskRecords": 1,
+    "followUpRestoredAfterReload": true,
+    "observerAssociationRestoredAfterReload": true
+  },
+  "separateSyntheticMultiAssetBrowserTest": {
+    "sameWalletDistinctTokens": 2,
+    "firstPolicyEdited": true,
+    "secondPolicyUnchanged": true
+  },
+  "note": "Read-only public testnet data and isolated browser storage. The user's ordinary Personal workspace was not populated by these tests. No browser notifications were actually sent."
+}

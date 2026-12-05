@@ -3,3 +3,7 @@ out/
 cache/
 broadcast/
 .env
+
+# Local Telegram notification state and user configs
+notifier-data/
+*.notifier.local.json

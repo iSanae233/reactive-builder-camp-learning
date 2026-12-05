@@ -1,0 +1,39 @@
+No files changed, compilation skipped
+
+Ran 15 tests for test/Guardian.t.sol:GuardianTest
+[PASS] testDuplicateAndSameTransactionDifferentLog() (gas: 424801)
+[PASS] testEmptyVaultRecordsAlertThenOwnerRetries() (gas: 357049)
+[PASS] testEndToEndPayloadAndProtection() (gas: 528334)
+[PASS] testFalseReturningTransferRollsBackWithoutErasingAlert() (gas: 243598)
+[PASS] testGasLimitOwnerAndBounds() (gas: 375952)
+[PASS] testOwnerCanPauseProtectionBeforeCallback() (gas: 226861)
+[PASS] testOwnerCanRecoverOnlyToFixedSafe() (gas: 194864)
+[PASS] testProtectionBelowCapStillStopsAfterOneSuccess() (gas: 341463)
+[PASS] testQuotaUnsubscribesAndPauseIsOwnerOnly() (gas: 278488)
+[PASS] testRecoveryFailureRollsBackPauseAndTransfer() (gas: 195494)
+[PASS] testRejectsForgedReactAndCallbacks() (gas: 110779)
+[PASS] testSuccessfulProtectionCannotDrainNewFunds() (gas: 395712)
+[PASS] testTrustedAndSelfDoNotRequestCallbacksButConsumeQuota() (gas: 134354)
+[PASS] testUnrelatedAndMalformedLogsIgnored() (gas: 132381)
+[PASS] testZeroAmountDoesNotConsumeQuotaOrBlockLaterTransfer() (gas: 395872)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 8.90ms (9.50ms CPU time)
+
+Ran 9 tests for test/ApprovalRiskObserver.t.sol:ApprovalRiskObserverTest
+[PASS] testDuplicateObservationCountsOnce() (gas: 131485)
+[PASS] testExpectedReviewHighAndZeroAllowance() (gas: 392772)
+[PASS] testMalformedObservationPreservesQuota() (gas: 41177)
+[PASS] testNonSystemCannotRecordAnApproval() (gas: 45999)
+[PASS] testObservationIncludesSourceReference() (gas: 93107)
+[PASS] testPauseStopsObservations() (gas: 101528)
+[PASS] testUnlimitedApprovalIsHighRisk() (gas: 98158)
+[PASS] testUnrelatedWalletIgnored() (gas: 48402)
+[PASS] testWrongChainAndTokenAreIgnored() (gas: 76594)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 8.89ms (6.11ms CPU time)
+
+╭--------------------------+--------+--------+---------╮
+| Test Suite               | Passed | Failed | Skipped |
++======================================================+
+| ApprovalRiskObserverTest | 9      | 0      | 0       |
+|--------------------------+--------+--------+---------|
+| GuardianTest             | 15     | 0      | 0       |
+╰--------------------------+--------+--------+---------╯
